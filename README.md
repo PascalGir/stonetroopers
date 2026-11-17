@@ -15,10 +15,10 @@ Page de l'équipe de curling : https://pascalgir.github.io/stonetroopers/
 | `index.html` | La page |
 | `config.js` | Réglages : adresse du script Google, sections affichées, éditeurs, composition habituelle |
 | `Code.gs` | Script Google Apps Script relié au Google Sheet (copie de référence) |
-| `data.js` | Données de secours si le Google Sheet ne répond pas |
 | `StoneTroopers_Base.xlsx` | Modèle du Google Sheet d'origine |
 | `CHANGELOG.md` | Historique des versions (version actuelle affichée en bas de la page) |
 | `icon-180.png` | Icône du site sur l'écran d'accueil du téléphone |
+| `apercu.png` | Image d'aperçu affichée quand le lien du site est partagé (WhatsApp, messageries) |
 | `nouveautes.js` | Liste des nouveautés affichée par le lien « nouveautés » : version publique et générique de `CHANGELOG.md` (sans détails de sécurité ni noms de personnes), à compléter à chaque version |
 
 ## Réglages courants (`config.js`)

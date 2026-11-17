@@ -1,11 +1,16 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.27** (9 novembre 2026)
+Version actuelle : **3.28** (17 novembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.28 — 17 novembre 2026 · Fiabilité et partage
+- **Contrôle de version du serveur** (EV-06) : le script Google annonce sa version (`VERSION_SERVEUR` dans Code.gs) ; si elle est plus ancienne que celle attendue par la page, l'administrateur voit un bandeau « Le script Google n'est pas à jour » avec la marche à suivre. La mémoire du script change de clé à chaque version, pour ne jamais resservir d'anciennes données.
+- **Aperçu du lien partagé** (EV-07) : image `apercu.png` (1200 × 630), titre et description affichés quand le lien du site est collé dans WhatsApp ou une messagerie.
+- **Nettoyage du code** (EV-08) : les réglages `GRAPH` (toutes les améliorations graphiques étaient activées) sont retirés, ainsi que le fichier de données de secours `data.js`, devenu inutile.
 
 ## 3.27 — 9 novembre 2026
 - Message WhatsApp amélioré : titre « StoneTroopers vs adversaire », compte à rebours (Ce soir / Demain / Dans x jours) avant la date, phrase selon la situation (« 💪 On est au complet ! » ou « ⚠️ Il nous manque x joueur(s) ! » suivi de « Merci de répondre : … »), puis une ligne par joueur (✅ présents et renforts, ❔ incertains, ❌ absents / congés, ⏳ sans réponse).

@@ -30,7 +30,9 @@ const COLS_COMPO = ['Lanceur 1', 'Lanceur 2', 'Lanceur 3', 'Lanceur 4', 'Skip'];
 
 // Mémoire du script : évite de relire le Sheet à chaque visite.
 // Elle est vidée à chaque enregistrement depuis la page et à chaque modification à la main dans le Sheet.
-const CACHE_CLE = 'data';
+// Version du script : le site vérifie qu'elle correspond à celle qu'il attend (alerte pour l'administrateur sinon)
+const VERSION_SERVEUR = '3.28';
+const CACHE_CLE = 'data_' + VERSION_SERVEUR;
 const CACHE_SECONDES = 3600;
 function viderCache_() {
   try { CacheService.getScriptCache().remove(CACHE_CLE); } catch (x) {}
@@ -103,7 +105,7 @@ function lireTout_() {
     };
   });
 
-  return { joueurs: joueurs, matches: matches, vacances: vacances, capitaine: codeCapitaine_() !== '' };
+  return { serveur: VERSION_SERVEUR, joueurs: joueurs, matches: matches, vacances: vacances, capitaine: codeCapitaine_() !== '' };
 }
 
 /* ---------- Écriture ---------- */

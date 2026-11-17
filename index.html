@@ -8,6 +8,18 @@
 <meta name="theme-color" content="#dcecf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1d30" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon-180.png">
+<!-- Aperçu du lien quand il est partagé (WhatsApp, messageries) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StoneTroopers">
+<meta property="og:title" content="StoneTroopers - Planning">
+<meta property="og:description" content="Matchs de curling et disponibilités de l'équipe : qui vient au prochain match ?">
+<meta property="og:url" content="https://pascalgir.github.io/stonetroopers/">
+<meta property="og:image" content="https://pascalgir.github.io/stonetroopers/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="StoneTroopers - Planning : cible de curling sur fond de glace">
+<meta property="og:locale" content="fr_CH">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23d6e9f5'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23c8323c'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3Ccircle cx='16' cy='16' r='2' fill='%231d4e89'/%3E%3C/svg%3E">
 <style>
 /* ============ Couleurs (clair / sombre) ============ */
@@ -185,7 +197,10 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .score .res{font-weight:700}
 .win{color:var(--ok)} .loss{color:var(--bad)} .draw{color:var(--muted)}
 
-/* ============ Améliorations graphiques (réglages : const GRAPH plus bas) ============ */
+/* Alerte administrateur : script Google pas à jour */
+.srv-warn{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--p-inc-bg);color:var(--p-inc-ink);border:1.5px solid var(--p-inc-line);font-size:14px;line-height:1.45}
+.srv-warn b{display:block;margin-bottom:2px}
+/* ============ Améliorations graphiques ============ */
 /* A · À toi de répondre */
 .todo-me{font-size:11.5px;font-weight:700;background:var(--p-acc-bg);color:var(--p-acc-ink);padding:3px 9px;border-radius:99px;display:inline-flex;align-items:center;gap:5px}
 .todo-me::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
@@ -352,6 +367,7 @@ dialog .actions .spacer{flex:1}
   <div class="hint" id="hint"></div>
 
   <main id="main">
+    <div class="srv-warn" id="srvWarn" role="alert" hidden></div>
     <section id="secReplan" hidden><h2>À replanifier</h2><div id="replan"></div></section>
     <section id="secNext"><h2>Prochain match</h2><div id="next"></div></section>
     <section id="secTodo" hidden><h2>À compléter</h2><div id="todo"></div></section>
@@ -413,7 +429,7 @@ dialog .actions .spacer{flex:1}
   <div class="panel" id="log"><button type="button" class="btn" data-act="loadLog">Afficher le journal</button></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.27 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.28 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -466,9 +482,8 @@ dialog .actions .spacer{flex:1}
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="data.js?v=7"></script>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=22"></script>
+<script src="nouveautes.js?v=23"></script>
 
 <script>
 (function(){
@@ -504,7 +519,6 @@ const store = {
 let state = { matches:[], vacances:[], joueurs:[], capitaine:false };
 let me = store.get("me","");
 // Améliorations graphiques : mettre false pour en désactiver une
-const GRAPH = {aRepondre:true, jauge:true, mois:true, forme:true, rebond:true, barreCollee:true, chargement:true};
 let loaded = false, popKey = "";
 const fmtMonth = new Intl.DateTimeFormat("fr-FR",{month:"long", year:"numeric"});
 function skelHTML(n){ return Array.from({length:n},()=>'<div class="skel" aria-hidden="true"><i class="sd"></i><div><i class="l1"></i><i class="l2"></i><i class="l3"></i></div></div>').join(""); }
@@ -700,7 +714,7 @@ function cardHTML(m, opt){
           ${rp?'<span class="replan-tag">⟳ À replanifier</span>':""}
           ${ff?`<span class="forfait-tag ${ff==="eux"?"win":"loss"}">Forfait ${ff==="eux"?"adverse":"StoneTroopers"}</span>`:""}
           ${opt.hero&&!rp?`<span class="countdown">${countdown(m.date)}</span>`:""}
-          ${GRAPH.aRepondre && !rp && me && PLAYERS.includes(me) && !past && !m.dispo[me]?'<span class="todo-me">À toi de répondre</span>':""}
+          ${!rp && me && PLAYERS.includes(me) && !past && !m.dispo[me]?'<span class="todo-me">À toi de répondre</span>':""}
           ${past&&!hasScore(m)&&canEdit()?'<span class="tag-score">Score à saisir</span>':""}
           ${rp||ff?"":`<button type="button" class="icon-btn" data-act="ics" data-id="${esc(m.id)}" aria-label="Ajouter ce match à mon calendrier" title="Ajouter ce match à mon calendrier (.ics)">📅</button>`}
           ${canEdit()?`<button type="button" class="icon-btn" data-act="edit" data-id="${esc(m.id)}" aria-label="Modifier ce match" title="Modifier ce match">✏️</button>`:""}
@@ -708,7 +722,7 @@ function cardHTML(m, opt){
         <div class="meta">${rp?`Initialement prévu le <s>${fmtLong.format(d)} · ${esc(m.heure)}</s>`:`${fmtLong.format(d)} · ${esc(m.heure)}`} · Piste ${esc(m.piste)}${m.notes?` · <span class="note${m.notesCouleur==="rouge"?" rouge":""}">${esc(m.notes)}</span>`:""}</div>
         ${ff?"":`<div class="statusline">
           <span class="badge">${st.label}</span>
-          ${GRAPH.jauge && !past?gaugeHTML(m):""}
+          ${!past?gaugeHTML(m):""}
           <span class="counts">${st.yes} confirmé${st.yes>1?"s":""}${st.nr?` (dont ${st.nr} renfort${st.nr>1?"s":""})`:""}${st.inc?` · ${st.inc} potentiel${st.inc>1?"s":""}`:""}${vacList.length?" · En congé : "+vacList.map(esc).join(", "):""}</span>
         </div>
         <div class="players">${PLAYERS.map(p=>chipHTML(m,p,past)).join("")}${renforts(m).map(r=>`<div class="chip v-renfort" role="img" aria-label="${esc(r)} : renfort d'une autre équipe"><span class="av">${esc(r)} <small>· renfort</small><i class="ic" aria-hidden="true">✓</i></span></div>`).join("")}</div>`}
@@ -729,6 +743,7 @@ function resultRow(m){
 }
 
 function render(){
+  checkServeur();
   const tIso = iso(today());
   const sorted = [...state.matches].sort((a,b)=>a.date.localeCompare(b.date));
   // Les matchs à replanifier restent dans « À venir » (même si la date initiale est passée) et ne sont jamais « Prochain match »
@@ -739,7 +754,7 @@ function render(){
   const todo = canEdit() ? sorted.filter(m=>m.date<tIso && !m.replanifier && !forfait(m) && (!hasScore(m) || !hasCompo(m))) : [];
   const passes = sorted.filter(m=>forfait(m) || (m.date<tIso && !m.replanifier && !todo.includes(m))).reverse();
 
-  if (GRAPH.chargement && API && !loaded){
+  if (API && !loaded){
     // H · cartes grisées tant que le Google Sheet n'a pas répondu
     $("#secNext").hidden = false; $("#next").innerHTML = skelHTML(1);
     $("#list").innerHTML = skelHTML(2); $("#secTodo").hidden = true; $("#secRes").hidden = true; $("#secReplan").hidden = true;
@@ -756,12 +771,12 @@ function render(){
   let lastMonth = "";
   $("#list").innerHTML = rest.length ? rest.map(m=>{
     const mo = fmtMonth.format(parseDate(m.date));
-    const sep = GRAPH.mois && mo!==lastMonth ? `<h3 class="month">${mo}</h3>` : "";
+    const sep = mo!==lastMonth ? `<h3 class="month">${mo}</h3>` : "";
     lastMonth = mo; return sep + cardHTML(m);
   }).join("") : '<div class="empty">Aucun autre match prévu.</div>';
   $("#secRes").hidden = !passes.length;
   $("#results").innerHTML = passes.map(resultRow).join("");
-  $("#forme").innerHTML = GRAPH.forme ? formeHTML(passes) : "";
+  $("#forme").innerHTML = formeHTML(passes);
   }
 
   $("#addMatch").hidden = !canEdit();
@@ -860,6 +875,7 @@ async function refresh(force){
     if (data.error) throw new Error(data.error);
     if (busy && !force) return;
     applyData(data); loaded = true; saveCache();
+    serveurRecu = String(data.serveur || "0");
     if (!askedOnce && isEditor() && state.capitaine && !store.get("code","")){ askedOnce = true; askCode(); }
     $("#maj").textContent = "À jour · " + new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
     render();
@@ -910,6 +926,18 @@ async function loadLog(btn){
     logLoaded = true;
   }catch(err){ toast("Journal indisponible : "+err.message); if (btn) btn.disabled = false; }
   finally{ logLoading = false; }
+}
+// Version du script Google attendue par cette page (Code.gs : VERSION_SERVEUR)
+const SERVEUR_ATTENDU = "3.28";
+const versionNum = v => String(v||"0").split(".").map(Number).reduce((a,x,i)=>a + x/Math.pow(1000,i), 0);
+let serveurRecu = null;   // version annoncée par le script lors du dernier chargement réseau
+function checkServeur(){
+  const w = $("#srvWarn"); if (!w) return;
+  const vieux = serveurRecu !== null && versionNum(serveurRecu) < versionNum(SERVEUR_ATTENDU);
+  w.hidden = !(vieux && isEditor());
+  if (!w.hidden) w.innerHTML = `<b>⚠️ Le script Google n'est pas à jour</b>
+    Version ${serveurRecu==="0" ? "ancienne" : esc(serveurRecu)} au lieu de ${SERVEUR_ATTENDU} : certaines modifications risquent de ne pas s'enregistrer.
+    Dans Apps Script : coller le dernier Code.gs, enregistrer, puis Déployer › Gérer les déploiements › Modifier › <i>Nouvelle version</i> › Déployer.`;
 }
 function applyData(data){
   state.joueurs = data.joueurs||[];
@@ -1122,7 +1150,7 @@ function setDispo(id, p, after){
   const m = state.matches.find(x=>x.id===id); if (!m) return;
   const before = m.dispo[p]||"";
   if (after===before) return;
-  m.dispo[p] = after; busy++; if (GRAPH.rebond) popKey = id+"|"+p; render(); popKey = "";
+  m.dispo[p] = after; busy++; popKey = id+"|"+p; render(); popKey = "";
   const els = document.querySelectorAll(`button.chip[data-id="${CSS.escape(id)}"]`);
   els.forEach(el=>el.classList.add("saving"));
   post({action:"setDispo", id, joueur:p, value:after})
@@ -1158,14 +1186,14 @@ document.addEventListener("submit", e=>{
 });
 
 const sel = $("#me");
-if (GRAPH.barreCollee){
+{
   const tb = $(".toolbar"); tb.classList.add("sticky");
   const mark = document.createElement("div"); tb.before(mark);
   if ("IntersectionObserver" in window) new IntersectionObserver(([e])=>tb.classList.toggle("stuck", !e.isIntersecting)).observe(mark);
 }
 sel.addEventListener("change", ()=>{ me=sel.value; store.set("me",me); render(); if (isEditor() && state.capitaine && !store.get("code","")) askCode(); });
 
-const DATA = window.PLANNING || {matches:[],vacances:[]};
+const DATA = {matches:[],vacances:[]};
 // Affichage immédiat des dernières données reçues sur cet appareil, mise à jour en arrière-plan
 const CACHE = API ? store.get("cache", null) : null;
 if (CACHE && Array.isArray(CACHE.matches)){ applyData(CACHE); loaded = true; }

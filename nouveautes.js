@@ -1,6 +1,16 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.28",
+  "date": "17 novembre 2026",
+  "titre": "Améliorations",
+  "items": [
+   "Joli aperçu (image et titre) quand le lien du site est partagé dans WhatsApp.",
+   "Vérification automatique que tout est à jour côté serveur.",
+   "Code allégé et simplifié."
+  ]
+ },
+ {
   "v": "3.27",
   "date": "9 novembre 2026",
   "titre": "Améliorations",
