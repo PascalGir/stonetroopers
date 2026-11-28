@@ -429,7 +429,7 @@ dialog .actions .spacer{flex:1}
   <div class="panel" id="log"><button type="button" class="btn" data-act="loadLog">Afficher le journal</button></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.30 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.30.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -483,7 +483,7 @@ dialog .actions .spacer{flex:1}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=25"></script>
+<script src="nouveautes.js?v=26"></script>
 
 <script>
 (function(){
@@ -675,9 +675,10 @@ function chipHTML(m, p, past){
 // Message de victoire prêt pour WhatsApp (match gagné, ou forfait de l'adversaire)
 function waVictoire(m){
   const l = ["🏆 *VICTOIRE !* Bravo les StoneTroopers 🥌",
-    forfait(m)==="eux" ? `On s'impose par forfait de ${m.adversaire} !`
-                       : `On s'impose ${Number(m.scoreNous)} – ${Number(m.scoreEux)} face à ${m.adversaire} !`];
+    forfait(m)==="eux" ? `Par forfait de ${m.adversaire} !`
+                       : `${Number(m.scoreNous)} – ${Number(m.scoreEux)} face à ${m.adversaire} !`];
   l.push("Merci à tous, on remet ça au prochain match 🎉");
+  l.push("", `👉 ${location.origin + location.pathname}`);
   return l.join("\n");
 }
 function victoireBtn(m){

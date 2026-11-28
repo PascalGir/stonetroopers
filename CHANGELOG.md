@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.30** (28 novembre 2026)
+Version actuelle : **3.30.1** (28 novembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.30.1 — 28 novembre 2026
+- Message de victoire : « On s'impose » retiré (« 7 – 4 face à … ! », « Par forfait de … ! ») et lien du site ajouté à la fin.
 
 ## 3.30 — 28 novembre 2026
 - Un match dont le score est enregistré (ou déclaré forfait) n'est plus affiché comme « Prochain match » ni dans « À venir », même le jour du match : il passe tout de suite dans « Résultats » (et dans « À compléter » pour l'administrateur si la composition manque), et compte dans la forme et les statistiques. Le prochain match affiché devient le suivant.
