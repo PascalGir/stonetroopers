@@ -429,7 +429,7 @@ dialog .actions .spacer{flex:1}
   <div class="panel" id="log"><button type="button" class="btn" data-act="loadLog">Afficher le journal</button></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.29 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.30 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -483,7 +483,7 @@ dialog .actions .spacer{flex:1}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=24"></script>
+<script src="nouveautes.js?v=25"></script>
 
 <script>
 (function(){
@@ -715,7 +715,7 @@ function cardHTML(m, opt){
   const tIso = iso(today());
   const ff = forfait(m);       // match forfait : terminé, même si la date est à venir
   const rp = !!m.replanifier && !ff;  // match à replanifier : reste « à venir », date barrée
-  const d = parseDate(m.date), past = (m.date<tIso || !!ff) && !rp, played = (m.date<=tIso || !!ff) && !rp, st = status(m);
+  const d = parseDate(m.date), past = (m.date<tIso || hasScore(m)) && !rp, played = (m.date<=tIso || hasScore(m)) && !rp, st = status(m);
   const vacList = PLAYERS.filter(p=>onVacation(p,m.date));
   return `<article class="card ${st.cls} ${opt.hero?"hero-card":""} ${rp?"replan":""}">
       <div class="datebox"><div class="d">${fmtDay.format(d)}</div><div class="n">${d.getDate()}</div><div class="m">${fmtMon.format(d)}</div></div>
@@ -759,11 +759,11 @@ function render(){
   const sorted = [...state.matches].sort((a,b)=>a.date.localeCompare(b.date));
   // Les matchs à replanifier restent dans « À venir » (même si la date initiale est passée) et ne sont jamais « Prochain match »
   // Un match forfait est terminé : il passe directement dans « Résultats », même si sa date est à venir
-  const avenir = sorted.filter(m=>!forfait(m) && (m.date>=tIso || m.replanifier));
+  const avenir = sorted.filter(m=>!hasScore(m) && (m.date>=tIso || m.replanifier));  // un match avec un score (ou forfait) est terminé
   const nextM = avenir.find(m=>!m.replanifier);
   // Matchs passés à compléter (score ou composition manquants) : visibles pour les éditeurs
-  const todo = canEdit() ? sorted.filter(m=>m.date<tIso && !m.replanifier && !forfait(m) && (!hasScore(m) || !hasCompo(m))) : [];
-  const passes = sorted.filter(m=>forfait(m) || (m.date<tIso && !m.replanifier && !todo.includes(m))).reverse();
+  const todo = canEdit() ? sorted.filter(m=>(m.date<tIso || hasScore(m)) && !m.replanifier && !forfait(m) && (!hasScore(m) || !hasCompo(m))) : [];
+  const passes = sorted.filter(m=>forfait(m) || ((m.date<tIso || hasScore(m)) && !m.replanifier && !todo.includes(m))).reverse();
 
   if (API && !loaded){
     // H · cartes grisées tant que le Google Sheet n'a pas répondu

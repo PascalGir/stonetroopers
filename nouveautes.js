@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.30",
+  "date": "28 novembre 2026",
+  "titre": "Améliorations",
+  "items": [
+   "Dès que le score est saisi, le match passe dans les résultats et le prochain match s'affiche."
+  ]
+ },
+ {
   "v": "3.29",
   "date": "28 novembre 2026",
   "titre": "Nouveautés",

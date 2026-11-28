@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.29** (28 novembre 2026)
+Version actuelle : **3.30** (28 novembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.30 — 28 novembre 2026
+- Un match dont le score est enregistré (ou déclaré forfait) n'est plus affiché comme « Prochain match » ni dans « À venir », même le jour du match : il passe tout de suite dans « Résultats » (et dans « À compléter » pour l'administrateur si la composition manque), et compte dans la forme et les statistiques. Le prochain match affiché devient le suivant.
 
 ## 3.29 — 28 novembre 2026 · Message de victoire
 - Bouton **« Partager la victoire »** sous le score d'un match gagné (et sur une victoire par forfait de l'adversaire), visible par tous : ouvre WhatsApp avec un message tout prêt — « 🏆 VICTOIRE ! Bravo les StoneTroopers 🥌 », le score et l'adversaire (ou « par forfait de … »), puis « Merci à tous, on remet ça au prochain match 🎉 ». Aucun prénom dans le message.
