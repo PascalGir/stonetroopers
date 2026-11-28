@@ -31,7 +31,7 @@ const COLS_COMPO = ['Lanceur 1', 'Lanceur 2', 'Lanceur 3', 'Lanceur 4', 'Skip'];
 // Mémoire du script : évite de relire le Sheet à chaque visite.
 // Elle est vidée à chaque enregistrement depuis la page et à chaque modification à la main dans le Sheet.
 // Version du script : le site vérifie qu'elle correspond à celle qu'il attend (alerte pour l'administrateur sinon)
-const VERSION_SERVEUR = '3.28';
+const VERSION_SERVEUR = '3.31';
 const CACHE_CLE = 'data_' + VERSION_SERVEUR;
 const CACHE_SECONDES = 3600;
 function viderCache_() {
@@ -87,6 +87,7 @@ function lireTout_() {
         replanifier: String(o['Replanifier'] || '').trim() !== '',
         forfait: String(o['Forfait'] || '').trim().toLowerCase(),
         renfort: String(o['Renfort'] || '').trim(),
+        phase: String(o['Phase'] || '').trim(),
         lanceurs: [1, 2, 3, 4].map(function (k) { return String(o['Lanceur ' + k] || '').trim(); }),
         skip: String(o['Skip'] || '').trim(),
         dispo: dispo
@@ -190,7 +191,7 @@ function saveMatch_(b) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(m.date || '')) throw new Error('date invalide');
   if (!m.adversaire) throw new Error('adversaire manquant');
   const sh = feuille_(ONGLET_MATCHS);
-  const h = colonnes_(sh, ['Couleur notes', 'Replanifier', 'Forfait', 'Renfort']);
+  const h = colonnes_(sh, ['Couleur notes', 'Replanifier', 'Forfait', 'Renfort', 'Phase']);
   const p = m.date.split('-').map(Number);
   const champs = {
     'Date': new Date(p[0], p[1] - 1, p[2]),
@@ -203,6 +204,7 @@ function saveMatch_(b) {
     'Couleur notes': m.notesCouleur === undefined ? undefined : (m.notesCouleur === 'rouge' ? 'rouge' : ''),
     'Replanifier': m.replanifier === undefined ? undefined : (m.replanifier ? 'Oui' : ''),
     'Forfait': m.forfait === undefined ? undefined : ((m.forfait === 'nous' || m.forfait === 'eux') ? m.forfait : ''),
+    'Phase': m.phase === undefined ? undefined : (['1re partie', '2e partie', 'Coupe'].indexOf(m.phase) >= 0 ? m.phase : ''),
     'Renfort': m.renfort === undefined ? undefined : String(m.renfort).split(',').map(function (x) { return x.trim(); }).filter(String).join(', ').slice(0, 60)
   };
   let row, id = m.id;

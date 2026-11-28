@@ -214,6 +214,13 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* C · Séparateurs par mois */
 .month{font-size:12px;font-weight:700;color:var(--accent);margin:16px 0 8px;display:flex;align-items:center;gap:10px;text-transform:capitalize}
 .month::after{content:"";flex:1;height:1px;background:var(--line)}
+/* Phases de saison et coupe */
+.month.phase{color:var(--hero-ink);font-size:12.5px;text-transform:none}
+.cup-tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:#fdf3d6;color:#7a5600;border:1.5px solid #efd58a}
+.phase-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.phase-chips button{font:inherit;font-size:13px;font-weight:650;padding:5px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.phase-chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.stats-phase{font-size:12.5px;color:var(--muted);margin:-4px 0 8px}
 .month:first-child{margin-top:0}
 /* D · Forme de l'équipe */
 .forme{display:flex;align-items:center;gap:6px;margin:-2px 0 10px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
@@ -350,7 +357,7 @@ dialog .actions .spacer{flex:1}
     </svg>
     <div>
       <h1>StoneTroopers - Planning</h1>
-      <div class="sub">Planning de présence · saison 2026-27</div>
+      <div class="sub" id="heroSub">Planning de présence · saison 2026-27</div>
       <div class="sync" id="maj"></div>
     </div>
   </div>
@@ -372,7 +379,7 @@ dialog .actions .spacer{flex:1}
     <section id="secNext"><h2>Prochain match</h2><div id="next"></div></section>
     <section id="secTodo" hidden><h2>À compléter</h2><div id="todo"></div></section>
     <section id="secUp"><h2>À venir</h2><div id="list"></div></section>
-    <section id="secRes" hidden><h2>Résultats</h2><div id="forme"></div><div class="results" id="results"></div></section>
+    <section id="secRes" hidden><h2>Résultats</h2><div class="phase-chips" id="phaseChips" role="group" aria-label="Partie de saison"></div><div id="forme"></div><div class="results" id="results"></div></section>
   </main>
 
   <!-- Sections masquées par défaut : pour les réafficher, mettre true dans config.js -->
@@ -429,7 +436,7 @@ dialog .actions .spacer{flex:1}
   <div class="panel" id="log"><button type="button" class="btn" data-act="loadLog">Afficher le journal</button></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.30.2 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.31 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -457,6 +464,7 @@ dialog .actions .spacer{flex:1}
     <label class="check"><input type="checkbox" name="replanifier"> À replanifier (date à revoir)</label>
     <label>Renfort (autre équipe)<input type="text" name="renfort" maxlength="60" list="renfortList" autocomplete="off" placeholder="ex. Daniel — si 2 : Daniel, Marc"></label>
     <datalist id="renfortList"></datalist>
+    <label>Phase<select name="phase"><option>1re partie</option><option>2e partie</option><option>Coupe</option></select></label>
     <label>Forfait<select name="forfait"><option value="">Aucun — match joué normalement</option><option value="eux">Forfait de l'adversaire → victoire</option><option value="nous">Forfait StoneTroopers → défaite</option></select></label>
     <div class="actions">
       <button type="button" class="btn danger" id="delMatch">Supprimer</button>
@@ -483,7 +491,7 @@ dialog .actions .spacer{flex:1}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=27"></script>
+<script src="nouveautes.js?v=28"></script>
 
 <script>
 (function(){
@@ -640,12 +648,33 @@ function scoreBlock(m){
 }
 
 // Statistiques simples, calculées à partir des scores et compositions saisis
+// Phases : 1re partie / 2e partie de saison, ou Coupe (hors statistiques de la saison). Vide = 1re partie.
+const PHASES = ["1re partie","2e partie","Coupe"];
+function phase(m){ return PHASES.includes(m.phase) ? m.phase : "1re partie"; }
+function isCoupe(m){ return phase(m)==="Coupe"; }
+// Partie en cours : celle du prochain match de championnat, sinon celle du dernier match joué
+function phaseCourante(){
+  const tIso = iso(today());
+  const champ = [...state.matches].filter(m=>!isCoupe(m)).sort((a,b)=>a.date.localeCompare(b.date));
+  const next = champ.find(m=>!hasScore(m) && m.date>=tIso && !m.replanifier);
+  return next ? phase(next) : (champ.length ? phase(champ.at(-1)) : "1re partie");
+}
+// Filtre des résultats et statistiques : "saison" (sans coupe), "1re partie", "2e partie" ou "Coupe"
+let phaseFiltre = store.get("phaseFiltre", "");
+function filtreActif(){ return phaseFiltre || phaseCourante(); }
+function dansFiltre(m){ const f = filtreActif(); return f==="saison" ? !isCoupe(m) : phase(m)===f; }
+const LIB_FILTRE = {"saison":"Toute la saison", "1re partie":"1re partie", "2e partie":"2e partie", "Coupe":"🏆 Coupe"};
+function chipsHTML(){
+  const ex = new Set(state.matches.filter(hasScore).map(phase));
+  return ["saison","1re partie","2e partie","Coupe"].filter(k=>k==="saison"||ex.has(k)||k===filtreActif())
+    .map(k=>`<button type="button" data-act="phase" data-v="${k}" aria-pressed="${k===filtreActif()}">${LIB_FILTRE[k]}</button>`).join("");
+}
 function renderStats(){
-  const joues = state.matches.filter(hasScore);
+  const joues = state.matches.filter(m=>hasScore(m) && dansFiltre(m));
   const res = m => ({win:1, loss:-1, draw:0})[result(m)[0]];
   const v = joues.filter(m=>res(m)>0).length, d = joues.filter(m=>res(m)<0).length, n = joues.length - v - d;
-  let html = `<p class="stats-sum"><b>${joues.length}</b> match${joues.length>1?"s":""} joué${joues.length>1?"s":""} · <b>${v}</b> victoire${v>1?"s":""} · <b>${d}</b> défaite${d>1?"s":""}${n?` · <b>${n}</b> nul${n>1?"s":""}`:""}</p>`;
-  const avecCompo = state.matches.filter(hasCompo);
+  let html = `<p class="stats-phase">${LIB_FILTRE[filtreActif()]}</p><p class="stats-sum"><b>${joues.length}</b> match${joues.length>1?"s":""} joué${joues.length>1?"s":""} · <b>${v}</b> victoire${v>1?"s":""} · <b>${d}</b> défaite${d>1?"s":""}${n?` · <b>${n}</b> nul${n>1?"s":""}`:""}</p>`;
+  const avecCompo = state.matches.filter(m=>hasCompo(m) && dansFiltre(m));
   if (!avecCompo.length){
     html += `<p>Les statistiques par joueur apparaîtront dès qu'une composition sera saisie sur un match terminé.</p>`;
   } else {
@@ -724,6 +753,7 @@ function cardHTML(m, opt){
         <div class="top">
           <span class="opp">vs ${esc(m.adversaire)}</span>
           ${rp?'<span class="replan-tag">⟳ À replanifier</span>':""}
+          ${isCoupe(m)?'<span class="cup-tag">🏆 Coupe</span>':""}
           ${ff?`<span class="forfait-tag ${ff==="eux"?"win":"loss"}">Forfait ${ff==="eux"?"adverse":"StoneTroopers"}</span>`:""}
           ${opt.hero&&!rp?`<span class="countdown">${countdown(m.date)}</span>`:""}
           ${!rp && me && PLAYERS.includes(me) && !past && !m.dispo[me]?'<span class="todo-me">À toi de répondre</span>':""}
@@ -756,6 +786,7 @@ function resultRow(m){
 
 function render(){
   checkServeur();
+  $("#heroSub").textContent = `Saison 2026-27 · ${phaseCourante()}`;
   const tIso = iso(today());
   const sorted = [...state.matches].sort((a,b)=>a.date.localeCompare(b.date));
   // Les matchs à replanifier restent dans « À venir » (même si la date initiale est passée) et ne sont jamais « Prochain match »
@@ -780,15 +811,19 @@ function render(){
   $("#secTodo").hidden = !todo.length;
   $("#todo").innerHTML = todo.map(m=>cardHTML(m)).join("");
   const rest = avenir.filter(m=>m!==nextM && !m.replanifier);
-  let lastMonth = "";
+  let lastMonth = "", lastPhase = nextM && !isCoupe(nextM) ? phase(nextM) : phaseCourante();
   $("#list").innerHTML = rest.length ? rest.map(m=>{
     const mo = fmtMonth.format(parseDate(m.date));
-    const sep = mo!==lastMonth ? `<h3 class="month">${mo}</h3>` : "";
+    let sep = "";
+    if (!isCoupe(m) && phase(m)!==lastPhase){ sep += `<h3 class="month phase">${phase(m)} de saison</h3>`; lastPhase = phase(m); lastMonth = ""; }
+    if (mo!==lastMonth) sep += `<h3 class="month">${mo}</h3>`;
     lastMonth = mo; return sep + cardHTML(m);
   }).join("") : '<div class="empty">Aucun autre match prévu.</div>';
   $("#secRes").hidden = !passes.length;
-  $("#results").innerHTML = passes.map(resultRow).join("");
-  $("#forme").innerHTML = formeHTML(passes);
+  $("#phaseChips").innerHTML = chipsHTML();
+  const passesF = passes.filter(dansFiltre);
+  $("#results").innerHTML = passesF.length ? passesF.map(resultRow).join("") : '<div class="empty">Aucun résultat pour cette partie.</div>';
+  $("#forme").innerHTML = formeHTML(passesF);
   }
 
   $("#addMatch").hidden = !canEdit();
@@ -940,7 +975,7 @@ async function loadLog(btn){
   finally{ logLoading = false; }
 }
 // Version du script Google attendue par cette page (Code.gs : VERSION_SERVEUR)
-const SERVEUR_ATTENDU = "3.28";
+const SERVEUR_ATTENDU = "3.31";
 const versionNum = v => String(v||"0").split(".").map(Number).reduce((a,x,i)=>a + x/Math.pow(1000,i), 0);
 let serveurRecu = null;   // version annoncée par le script lors du dernier chargement réseau
 function checkServeur(){
@@ -1053,6 +1088,7 @@ function openMatch(m){
   mf.notesCouleur.value = m && m.notesCouleur==="rouge" ? "rouge" : "";
   mf.replanifier.checked = !!(m && m.replanifier);
   mf.forfait.value = (m && forfait(m)) || "";
+  mf.phase.value = m ? phase(m) : phaseCourante();
   mf.renfort.value = (m && m.renfort) || "";
   // Suggestions : prénoms de renfort déjà utilisés
   const deja = [...new Set(state.matches.flatMap(x=>renforts(x)))].sort((a,b)=>a.localeCompare(b,"fr"));
@@ -1068,12 +1104,12 @@ $("#cancelDlg").addEventListener("click", closeMatch);
 mf.addEventListener("submit", async e=>{
   e.preventDefault();
   const match = { id: editId||undefined, date: mf.date.value, heure: mf.heure.value, piste: mf.piste.value,
-    adversaire: mf.adversaire.value.trim(), notes: mf.notes.value.trim(), notesCouleur: mf.notesCouleur.value, replanifier: mf.replanifier.checked, forfait: mf.forfait.value,
+    adversaire: mf.adversaire.value.trim(), notes: mf.notes.value.trim(), notesCouleur: mf.notesCouleur.value, replanifier: mf.replanifier.checked, forfait: mf.forfait.value, phase: mf.phase.value,
       renfort: mf.renfort.value.split(",").map(x=>x.trim()).filter(Boolean).join(", ") };
   if (!match.date || !match.adversaire) return;
   if (editId){
     const m = state.matches.find(x=>x.id===editId);
-    if (m) Object.assign(m, {date:match.date, heure:match.heure, piste:match.piste, adversaire:match.adversaire, notes:match.notes, notesCouleur:match.notesCouleur, replanifier:match.replanifier, forfait:match.forfait, renfort:match.renfort});
+    if (m) Object.assign(m, {date:match.date, heure:match.heure, piste:match.piste, adversaire:match.adversaire, notes:match.notes, notesCouleur:match.notesCouleur, replanifier:match.replanifier, forfait:match.forfait, renfort:match.renfort, phase:match.phase});
     closeMatch(); render();
     later(()=>postCapitaine({action:"saveMatch", match}), "Match modifié");
   } else {
@@ -1114,6 +1150,7 @@ document.addEventListener("click", e=>{
     const a = act.dataset.act;
     if (a==="unlock"){ askCode(); return; }
     if (a==="loadLog"){ loadLog(act); return; }
+    if (a==="phase"){ phaseFiltre = act.dataset.v; store.set("phaseFiltre", phaseFiltre); render(); return; }
     if (a==="toggleRes"){ const id=act.dataset.id; openRes.has(id)?openRes.delete(id):openRes.add(id); render(); return; }
     if (a==="ics"){ const m = state.matches.find(x=>x.id===act.dataset.id); if (m) icsDownload([m], "StoneTroopers-"+m.date+"-"+fileSafe(m.adversaire)+".ics"); return; }
     if (a==="edit"){ openMatch(state.matches.find(m=>m.id===act.dataset.id)); return; }

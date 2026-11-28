@@ -1,11 +1,18 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.30.2** (28 novembre 2026)
+Version actuelle : **3.31** (28 novembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.31 — 28 novembre 2026 · Parties de saison et coupe
+- Nouvelle colonne **Phase** dans le Google Sheet et liste « Phase » dans la fiche d'un match (administrateur) : **1re partie**, **2e partie** ou **Coupe** ; pré-remplie avec la partie en cours pour un nouveau match. Un match sans phase compte comme « 1re partie ».
+- **Bannière** : « Saison 2026-27 · 1re partie » (ou 2e partie), d'après le prochain match de championnat.
+- **À venir** : séparateur « 2e partie de saison » à la bascule ; badge **🏆 Coupe** sur les matchs de coupe.
+- **Résultats et Statistiques** : filtres Toute la saison / 1re partie / 2e partie / 🏆 Coupe (partie en cours par défaut, choix mémorisé sur l'appareil) appliqués à la liste, à la forme, au bilan et au tableau par joueur. Les matchs de coupe ne comptent pas dans la saison.
+- Script Google en version 3.31 (`VERSION_SERVEUR`) : à déployer (nouvelle version) pour enregistrer la phase.
 
 ## 3.30.2 — 28 novembre 2026
 - Message de victoire : le lien pointe vers une petite page relais `lien.html` (sans image d'aperçu) qui renvoie aussitôt vers le site, pour que WhatsApp n'affiche pas la grande image sous le message.

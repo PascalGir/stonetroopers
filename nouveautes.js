@@ -1,6 +1,16 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.31",
+  "date": "28 novembre 2026",
+  "titre": "Nouveautés",
+  "items": [
+   "La saison est divisée en <b>1re et 2e partie</b>, affichée dans la bannière.",
+   "Les matchs de <b>coupe</b> ont leur badge 🏆.",
+   "Résultats et statistiques filtrables : toute la saison, 1re partie, 2e partie ou coupe."
+  ]
+ },
+ {
   "v": "3.30.2",
   "date": "28 novembre 2026",
   "titre": "Améliorations",
