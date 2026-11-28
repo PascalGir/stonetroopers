@@ -429,7 +429,7 @@ dialog .actions .spacer{flex:1}
   <div class="panel" id="log"><button type="button" class="btn" data-act="loadLog">Afficher le journal</button></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.30.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.30.2 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -483,7 +483,7 @@ dialog .actions .spacer{flex:1}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=26"></script>
+<script src="nouveautes.js?v=27"></script>
 
 <script>
 (function(){
@@ -678,7 +678,7 @@ function waVictoire(m){
     forfait(m)==="eux" ? `Par forfait de ${m.adversaire} !`
                        : `${Number(m.scoreNous)} – ${Number(m.scoreEux)} face à ${m.adversaire} !`];
   l.push("Merci à tous, on remet ça au prochain match 🎉");
-  l.push("", `👉 ${location.origin + location.pathname}`);
+  l.push("", `👉 ${new URL("lien.html", location.href).href}`);  // page relais sans image d'aperçu : lien compact dans WhatsApp
   return l.join("\n");
 }
 function victoireBtn(m){

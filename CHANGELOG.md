@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.30.1** (28 novembre 2026)
+Version actuelle : **3.30.2** (28 novembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.30.2 — 28 novembre 2026
+- Message de victoire : le lien pointe vers une petite page relais `lien.html` (sans image d'aperçu) qui renvoie aussitôt vers le site, pour que WhatsApp n'affiche pas la grande image sous le message.
 
 ## 3.30.1 — 28 novembre 2026
 - Message de victoire : « On s'impose » retiré (« 7 – 4 face à … ! », « Par forfait de … ! ») et lien du site ajouté à la fin.

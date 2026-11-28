@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.30.2",
+  "date": "28 novembre 2026",
+  "titre": "Améliorations",
+  "items": [
+   "Message de victoire plus compact dans WhatsApp (lien sans grande image)."
+  ]
+ },
+ {
   "v": "3.30.1",
   "date": "28 novembre 2026",
   "titre": "Améliorations",
