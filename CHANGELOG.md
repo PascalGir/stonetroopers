@@ -1,11 +1,15 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.28** (17 novembre 2026)
+Version actuelle : **3.29** (28 novembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.29 — 28 novembre 2026 · Message de victoire
+- Bouton **« Partager la victoire »** sous le score d'un match gagné (et sur une victoire par forfait de l'adversaire), visible par tous : ouvre WhatsApp avec un message tout prêt — « 🏆 VICTOIRE ! Bravo les StoneTroopers 🥌 », le score et l'adversaire (ou « par forfait de … »), puis « Merci à tous, on remet ça au prochain match 🎉 ». Aucun prénom dans le message.
+- Pas de bouton sur une défaite ou un match nul.
 
 ## 3.28 — 17 novembre 2026 · Fiabilité et partage
 - **Contrôle de version du serveur** (EV-06) : le script Google annonce sa version (`VERSION_SERVEUR` dans Code.gs) ; si elle est plus ancienne que celle attendue par la page, l'administrateur voit un bandeau « Le script Google n'est pas à jour » avec la marche à suivre. La mémoire du script change de clé à chaque version, pour ne jamais resservir d'anciennes données.

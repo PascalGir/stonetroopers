@@ -429,7 +429,7 @@ dialog .actions .spacer{flex:1}
   <div class="panel" id="log"><button type="button" class="btn" data-act="loadLog">Afficher le journal</button></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.28 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.29 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -483,7 +483,7 @@ dialog .actions .spacer{flex:1}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=23"></script>
+<script src="nouveautes.js?v=24"></script>
 
 <script>
 (function(){
@@ -622,11 +622,11 @@ function compoBlock(m){
 }
 function scoreBlock(m){
   const f = forfait(m);
-  if (f) return `<div class="score"><span>Résultat :</span><span class="res ${f==="eux"?"win":"loss"}">${f==="eux"?"Forfait de l'adversaire · Victoire":"Forfait StoneTroopers · Défaite"}</span></div>`;
+  if (f) return `<div class="score"><span>Résultat :</span><span class="res ${f==="eux"?"win":"loss"}">${f==="eux"?"Forfait de l'adversaire · Victoire":"Forfait StoneTroopers · Défaite"}</span></div>${f==="eux"?victoireBtn(m):""}`;
   if (hasScore(m) && !editingScore.has(m.id)){
     const [cls,txt] = result(m);
     return `<div class="score"><span>Score :</span><span class="res ${cls}">${Number(m.scoreNous)} – ${Number(m.scoreEux)} · ${txt}</span>
-      ${canEdit()?`<button type="button" class="btn small" data-act="editScore" data-id="${esc(m.id)}">Modifier</button>`:""}</div>`;
+      ${canEdit()?`<button type="button" class="btn small" data-act="editScore" data-id="${esc(m.id)}">Modifier</button>`:""}</div>${cls==="win"?victoireBtn(m):""}`;
   }
   // Saisie du score réservée aux éditeurs (config.js)
   if (!canEdit()) return "";
@@ -672,6 +672,17 @@ function chipHTML(m, p, past){
   return `<div class="${cls}" role="img" aria-label="${label}">${inner}</div>`;
 }
 // Message tout prêt pour WhatsApp : titre, compte à rebours, phrase selon la situation, une ligne par joueur
+// Message de victoire prêt pour WhatsApp (match gagné, ou forfait de l'adversaire)
+function waVictoire(m){
+  const l = ["🏆 *VICTOIRE !* Bravo les StoneTroopers 🥌",
+    forfait(m)==="eux" ? `On s'impose par forfait de ${m.adversaire} !`
+                       : `On s'impose ${Number(m.scoreNous)} – ${Number(m.scoreEux)} face à ${m.adversaire} !`];
+  l.push("Merci à tous, on remet ça au prochain match 🎉");
+  return l.join("\n");
+}
+function victoireBtn(m){
+  return `<div class="share"><a class="btn small wa" href="https://wa.me/?text=${encodeURIComponent(waVictoire(m))}" target="_blank" rel="noopener">${WA_ICON}Partager la victoire</a></div>`;
+}
 function waText(m){
   const st = status(m), d = parseDate(m.date), vac = p=>onVacation(p,m.date);
   const fmt = fmtLong.format(d);

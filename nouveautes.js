@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.29",
+  "date": "28 novembre 2026",
+  "titre": "Nouveautés",
+  "items": [
+   "Après une victoire, bouton <b>« Partager la victoire »</b> : un message de félicitations tout prêt pour WhatsApp."
+  ]
+ },
+ {
   "v": "3.28",
   "date": "17 novembre 2026",
   "titre": "Améliorations",
