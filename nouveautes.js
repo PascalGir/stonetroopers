@@ -1,6 +1,16 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.32",
+  "date": "30 novembre 2026",
+  "titre": "Nouveautés",
+  "items": [
+   "Nouvel onglet <b>📜 Historique</b> : tous nos résultats des demi-saisons précédentes depuis 2024.",
+   "Bilan, plus large victoire et <b>face-à-face</b> contre les adversaires déjà rencontrés.",
+   "Touche un match pour ouvrir sa feuille sur SoftPeelR."
+  ]
+ },
+ {
   "v": "3.31",
   "date": "28 novembre 2026",
   "titre": "Nouveautés",

@@ -1,11 +1,17 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.31** (28 novembre 2026)
+Version actuelle : **3.32** (30 novembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.32 — 30 novembre 2026 · Historique
+- Onglets **📅 Planning | 📜 Historique** sous la bannière.
+- **Historique** des demi-saisons terminées (2024-25 et 2025-26, 36 matchs, source SoftPeelR), stocké dans le fichier `historique.js` : filtres Tout / par demi-saison, bilan (matchs, victoires, nuls, défaites), pierres marquées pour et contre, plus large victoire, pastilles de forme et liste des matchs par demi-saison (lien vers la feuille de match SoftPeelR), tableau **face-à-face** des adversaires rencontrés au moins 2 fois.
+- Les byes comptent comme victoires (6-0) mais sont exclus des pierres marquées et du face-à-face. Pas de prénoms dans l'historique.
+- Aucun changement du script Google.
 
 ## 3.31 — 28 novembre 2026 · Parties de saison et coupe
 - Nouvelle colonne **Phase** dans le Google Sheet et liste « Phase » dans la fiche d'un match (administrateur) : **1re partie**, **2e partie** ou **Coupe** ; pré-remplie avec la partie en cours pour un nouveau match. Un match sans phase compte comme « 1re partie ».

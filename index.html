@@ -344,6 +344,42 @@ dialog .actions .spacer{flex:1}
   #icsAll{padding:7px 8px;font-size:13px}
   #addMatch{margin-left:auto}
 }
+
+/* ── Historique (v3.32) ── */
+.view-tabs[hidden]{display:none}
+.view-tabs{display:flex;margin-top:14px!important;gap:4px;background:var(--surface-2);border:1px solid var(--line);padding:4px;border-radius:12px;margin:0 0 14px}
+.view-tabs button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
+.view-tabs button[aria-selected="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+body[data-vue="histo"] .wrap > :not(#viewTabs):not(#secHisto):not(#foot){display:none!important}
+body:not([data-vue="histo"]) #secHisto.vue{display:none}
+.h-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}
+.h-tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.h-tile b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.1}
+.h-tile span{font-size:12px;color:var(--muted);font-weight:600}
+.h-tile.win b{color:var(--ok)} .h-tile.loss b{color:var(--bad)}
+.h-note{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+.h-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;padding:2px}
+.h-chips button{white-space:nowrap;flex:none}
+.h-block{margin:0 0 18px}
+.h-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 6px}
+.h-head h3{margin:0;font-size:16px}
+.h-rec{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.h-rec .w{color:var(--ok)} .h-rec .l{color:var(--bad)}
+.h-row{display:grid;grid-template-columns:70px 1fr auto auto 14px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.h-row:first-child{border-top:0}
+.h-row:hover{background:var(--surface-2)}
+.h-row .rd{font-size:12.5px;color:var(--muted)}
+.h-row .ro{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h-row .ro small{font-weight:500;color:var(--muted)}
+.h-row .rs{font-weight:700;font-variant-numeric:tabular-nums}
+.h-row .rb{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;min-width:30px;text-align:center}
+.h-row .ext{font-size:12px;color:var(--muted)}
+.h-row.bye{opacity:.75}
+.h-ff td,.h-ff th{padding:7px 10px;border-top:1px solid var(--line);font-size:13.5px}
+.h-ff th{font-size:12px;color:var(--muted);text-align:left;border-top:0}
+.h-ff td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.h-ff table{width:100%;border-collapse:collapse}
+@media (max-width:520px){ .h-row{grid-template-columns:58px 1fr auto auto 12px;padding:10px 12px;gap:8px} }
 </style>
 </head>
 <body>
@@ -364,6 +400,7 @@ dialog .actions .spacer{flex:1}
 </header>
 
 <div class="wrap">
+  <div class="view-tabs" id="viewTabs" role="tablist" hidden><button type="button" role="tab" data-act="vue" data-v="planning" aria-selected="true">📅 Planning</button><button type="button" role="tab" data-act="vue" data-v="histo" aria-selected="false">📜 Historique</button></div>
   <div class="toolbar">
     <label for="me">Je suis</label>
     <select id="me"><option value="">—</option></select>
@@ -436,7 +473,12 @@ dialog .actions .spacer{flex:1}
   <div class="panel" id="log"><button type="button" class="btn" data-act="loadLog">Afficher le journal</button></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.31 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <section id="secHisto" class="vue" hidden>
+    <h2>Historique</h2>
+    <div id="histo"></div>
+  </section>
+
+  <footer id="foot">StoneTroopers · version 3.32 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -491,7 +533,8 @@ dialog .actions .spacer{flex:1}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=28"></script>
+<script src="nouveautes.js?v=29"></script>
+<script src="historique.js?v=1"></script>
 
 <script>
 (function(){
@@ -508,6 +551,7 @@ const SEQ_HINT = [["vide",""],["oui","Oui"],["incertain","Incertain"],["non","No
   .join('<span class="arr" aria-hidden="true">→</span>');
 
 const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
 const CFG = window.STONETROOPERS_CONFIG || {};
 $("#secVacances").hidden = CFG.AFFICHER_VACANCES !== true;
 $("#secEquipe").hidden = CFG.AFFICHER_EQUIPE !== true;
@@ -782,6 +826,49 @@ function resultRow(m){
       <span class="rs ${sc?sc[0]:"draw"}">${forfait(m)?"Forfait":sc?`${Number(m.scoreNous)} – ${Number(m.scoreEux)}`:"—"}</span>
       <span class="rb ${sc?sc[0]:"draw"}">${sc?sc[2]:"·"}</span>
     </button>${open?`<div class="res-detail">${cardHTML(m)}</div>`:""}`;
+}
+
+/* ── Historique des demi-saisons terminées (v3.32) ── */
+const HISTO = Array.isArray(window.STONETROOPERS_HISTORIQUE) ? window.STONETROOPERS_HISTORIQUE : [];
+let vue = "planning", histoFiltre = "tout";
+const fmtHisto = new Intl.DateTimeFormat("fr-CH",{day:"2-digit",month:"2-digit",year:"2-digit"});
+function hRes(m){ return m.nous>m.eux?["win","V"]:m.nous<m.eux?["loss","D"]:["draw","N"]; }
+function hBilan(ms){ const b={v:0,n:0,d:0,pour:0,contre:0,bye:0}; ms.forEach(m=>{ const r=hRes(m)[1]; r==="V"?b.v++:r==="N"?b.n++:b.d++; if(m.bye) b.bye++; else {b.pour+=m.nous;b.contre+=m.eux;} }); return b; }
+function hRecHTML(b){ return `<span class="w">${b.v} V</span> · ${b.n} N · <span class="l">${b.d} D</span>`; }
+function hCle(h){ return h.saison+"|"+h.partie; }
+function hRow(m){
+  const [c,l]=hRes(m), d=parseDate(m.date);
+  return `<a class="h-row${m.bye?" bye":""}" href="${esc(m.lien)}" target="_blank" rel="noopener" title="Voir la feuille de match sur SoftPeelR">
+    <span class="rd">${fmtHisto.format(d)}</span>
+    <span class="ro">${m.bye?"Bye <small>· victoire attribuée</small>":"vs "+esc(m.adversaire)}</span>
+    <span class="rs ${c}">${m.nous} – ${m.eux}</span>
+    <span class="rb ${c}">${l}</span><span class="ext" aria-hidden="true">↗</span></a>`;
+}
+function renderHisto(){
+  const blocs = histoFiltre==="tout" ? HISTO : HISTO.filter(h=>hCle(h)===histoFiltre);
+  const tous = blocs.flatMap(h=>h.matchs), b = hBilan(tous);
+  const vrais = tous.filter(m=>!m.bye);
+  const best = vrais.filter(m=>m.nous>m.eux).sort((x,y)=>(y.nous-y.eux)-(x.nous-x.eux))[0];
+  let html = `<div class="phase-chips h-chips" role="group" aria-label="Demi-saison"><button type="button" data-act="hfiltre" data-v="tout" aria-pressed="${histoFiltre==="tout"}">Tout</button>${HISTO.map(h=>`<button type="button" data-act="hfiltre" data-v="${esc(hCle(h))}" aria-pressed="${histoFiltre===hCle(h)}">${esc(h.saison)} · ${esc(h.partie.replace(" partie",""))}</button>`).join("")}</div>`;
+  html += `<div class="h-sum"><div class="h-tile"><b>${tous.length}</b><span>matchs</span></div><div class="h-tile win"><b>${b.v}</b><span>victoires</span></div><div class="h-tile"><b>${b.n}</b><span>nuls</span></div><div class="h-tile loss"><b>${b.d}</b><span>défaites</span></div></div>`;
+  html += `<p class="h-note">${b.bye?`dont ${b.bye} bye${b.bye>1?"s":""} (victoire attribuée 6–0) · `:""}Pierres marquées : <b>${b.pour}</b> pour, <b>${b.contre}</b> contre${best?`<br>Plus large victoire : <b>${best.nous}–${best.eux}</b> vs ${esc(best.adversaire)} (${fmtHisto.format(parseDate(best.date))})`:""}</p>`;
+  html += blocs.map(h=>{ const bb=hBilan(h.matchs); return `<div class="h-block"><div class="h-head"><h3>${esc(h.saison)} · ${esc(h.partie)}</h3><span class="h-rec">${hRecHTML(bb)}</span></div><div class="forme">${h.matchs.map(m=>{const [c,l]=hRes(m);return `<span class="f ${c}" title="${esc(m.bye?"Bye":m.adversaire)}">${l}</span>`;}).join("")}</div><div class="results">${[...h.matchs].reverse().map(hRow).join("")}</div></div>`; }).join("");
+  // Face-à-face : adversaires rencontrés au moins 2 fois
+  const adv = {}; vrais.forEach(m=>{ (adv[m.adversaire] ||= []).push(m); });
+  const ff = Object.entries(adv).filter(([,ms])=>ms.length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],"fr"));
+  if (ff.length) html += `<div class="h-block h-ff"><div class="h-head"><h3>Face-à-face</h3><span class="h-rec">adversaires rencontrés 2 fois ou plus</span></div><div class="results"><table><thead><tr><th>Adversaire</th><th style="text-align:right">Bilan</th><th style="text-align:right">Pierres</th></tr></thead><tbody>${ff.map(([a,ms])=>{const x=hBilan(ms);return `<tr><td>${esc(a)}</td><td class="n h-rec">${hRecHTML(x)}</td><td class="n">${x.pour}–${x.contre}</td></tr>`;}).join("")}</tbody></table></div></div>`;
+  $("#histo").innerHTML = HISTO.length ? html : '<div class="empty">Pas encore d\'historique.</div>';
+}
+function setVue(v){
+  vue = v; document.body.dataset.vue = v;
+  $$("#viewTabs [data-act=vue]").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.v===v)));
+  if (v==="histo") renderHisto();
+  window.scrollTo(0,0);
+}
+function initHisto(){
+  if (!HISTO.length) return;
+  const sec = $("#secHisto"); sec.hidden = false;
+  $("#viewTabs").hidden = false;
 }
 
 function render(){
@@ -1151,6 +1238,8 @@ document.addEventListener("click", e=>{
     if (a==="unlock"){ askCode(); return; }
     if (a==="loadLog"){ loadLog(act); return; }
     if (a==="phase"){ phaseFiltre = act.dataset.v; store.set("phaseFiltre", phaseFiltre); render(); return; }
+    if (a==="vue"){ setVue(act.dataset.v); return; }
+    if (a==="hfiltre"){ histoFiltre = act.dataset.v; renderHisto(); return; }
     if (a==="toggleRes"){ const id=act.dataset.id; openRes.has(id)?openRes.delete(id):openRes.add(id); render(); return; }
     if (a==="ics"){ const m = state.matches.find(x=>x.id===act.dataset.id); if (m) icsDownload([m], "StoneTroopers-"+m.date+"-"+fileSafe(m.adversaire)+".ics"); return; }
     if (a==="edit"){ openMatch(state.matches.find(m=>m.id===act.dataset.id)); return; }
@@ -1248,6 +1337,7 @@ const CACHE = API ? store.get("cache", null) : null;
 if (CACHE && Array.isArray(CACHE.matches)){ applyData(CACHE); loaded = true; }
 else applyData(DATA);
 $("#maj").textContent = API ? (CACHE ? "Mise à jour…" : "Chargement…") : "Lecture seule";
+initHisto();
 render();
 if (API){
   refresh();
