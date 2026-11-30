@@ -351,6 +351,10 @@ dialog .actions .spacer{flex:1}
 .view-tabs button{flex:1;font:inherit;font-size:14px;font-weight:700;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer}
 .view-tabs button[aria-selected="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
 body[data-vue="histo"] .wrap > :not(#viewTabs):not(#secHisto):not(#foot){display:none!important}
+body[data-vue="stats"] .wrap > :not(#viewTabs):not(#secStats):not(#secLog):not(#foot){display:none!important}
+body:not([data-vue="stats"]) #secStats, body:not([data-vue="stats"]) #secLog{display:none!important}
+.view-tabs button[hidden]{display:none}
+.stats-prive{font-size:12.5px;color:var(--muted);margin:-6px 0 10px}
 body:not([data-vue="histo"]) #secHisto.vue{display:none}
 .h-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 8px}
 .h-tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
@@ -400,7 +404,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 </header>
 
 <div class="wrap">
-  <div class="view-tabs" id="viewTabs" role="tablist" hidden><button type="button" role="tab" data-act="vue" data-v="planning" aria-selected="true">📅 Planning</button><button type="button" role="tab" data-act="vue" data-v="histo" aria-selected="false">📜 Historique</button></div>
+  <div class="view-tabs" id="viewTabs" role="tablist" hidden><button type="button" role="tab" data-act="vue" data-v="planning" aria-selected="true">📅 Planning</button><button type="button" role="tab" data-act="vue" data-v="histo" aria-selected="false">📜 Historique</button><button type="button" role="tab" id="tabStats" data-act="vue" data-v="stats" aria-selected="false" hidden>📊 Stats</button></div>
   <div class="toolbar">
     <label for="me">Je suis</label>
     <select id="me"><option value="">—</option></select>
@@ -464,6 +468,8 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 
   <section id="secStats" hidden>
   <h2>Statistiques</h2>
+  <p class="stats-prive">🔒 Onglet visible seulement par l'administrateur.</p>
+  <div class="phase-chips" id="statsChips" role="group" aria-label="Partie de saison"></div>
   <div class="panel" id="stats"></div>
   </section>
 
@@ -478,7 +484,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.32 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.33 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -533,7 +539,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=29"></script>
+<script src="nouveautes.js?v=30"></script>
 <script src="historique.js?v=1"></script>
 
 <script>
@@ -920,6 +926,7 @@ function render(){
   if (isEditor() && !canEdit())
     $("#hint").innerHTML += ` <button type="button" class="btn small" data-act="unlock">🔒 Mot de passe pour modifier</button>`;
   renderVacances(); renderTeam(); renderStats();
+  $("#statsChips").innerHTML = chipsHTML();
   $("#secStats").hidden = CFG.AFFICHER_STATS === false || !canEdit();
   // Légende masquée pour les éditeurs : Résultats, Statistiques puis Journal se suivent
   $("#secLegende").hidden = isEditor();
@@ -927,6 +934,11 @@ function render(){
   $("#secLog").hidden = !(canEdit() && state.capitaine);
   // Journal ouvert d'office dès qu'il est visible (une fois par visite, bouton « Actualiser » ensuite)
   if (!$("#secLog").hidden && !logLoaded && loaded) loadLog();
+  // Onglet « 📊 Stats » : seulement pour l'administrateur (Statistiques + Journal des présences)
+  const avecStats = !($("#secStats").hidden && $("#secLog").hidden);
+  $("#tabStats").hidden = !avecStats;
+  $("#viewTabs").hidden = !HISTO.length && !avecStats;
+  if (!avecStats && vue==="stats") setVue("planning");
 }
 
 function renderVacances(){

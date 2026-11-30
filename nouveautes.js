@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.33",
+  "date": "30 novembre 2026",
+  "titre": "Améliorations",
+  "items": [
+   "Page de planning plus légère : les outils de l'administrateur ont leur propre onglet."
+  ]
+ },
+ {
   "v": "3.32",
   "date": "30 novembre 2026",
   "titre": "Nouveautés",

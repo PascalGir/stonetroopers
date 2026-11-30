@@ -1,11 +1,17 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.32** (30 novembre 2026)
+Version actuelle : **3.33** (30 novembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.33 — 30 novembre 2026 · Onglet Stats
+- Troisième onglet **📊 Stats**, visible seulement par l'administrateur (éditeur avec le mot de passe) : **Statistiques** et **Journal des présences** y sont regroupés, avec la mention « 🔒 Onglet visible seulement par l'administrateur ».
+- Filtres Toute la saison / 1re partie / 2e partie / 🏆 Coupe repris en haut de l'onglet (synchronisés avec ceux des Résultats).
+- L'onglet Planning ne montre plus ces deux blocs : il s'arrête aux Résultats. Les autres joueurs voient toujours Planning et Historique.
+- Masquage d'affichage seulement (comme avant) ; aucun changement du script Google.
 
 ## 3.32 — 30 novembre 2026 · Historique
 - Onglets **📅 Planning | 📜 Historique** sous la bannière.
