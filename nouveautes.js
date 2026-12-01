@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.34.1",
+  "date": "1er décembre 2026",
+  "titre": "Améliorations",
+  "items": [
+   "Historique complété avec la 2e partie de la saison 2023-24."
+  ]
+ },
+ {
   "v": "3.34",
   "date": "1er décembre 2026",
   "titre": "Améliorations",

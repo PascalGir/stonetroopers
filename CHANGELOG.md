@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.34** (1er décembre 2026)
+Version actuelle : **3.34.1** (1er décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.34.1 — 1er décembre 2026
+- Historique : ajout de la **2e partie de la saison 2023-24** (10 matchs, janvier à mars 2024, source SoftPeelR, tournoi « 2ème tour et Les Finales (2023-2024) ») : 5 victoires, 1 nul, 4 défaites.
 
 ## 3.34 — 1er décembre 2026 · Pourcentages
 - Bilan en 4 tuiles (Matchs, Victoires, Nuls, Défaites) avec le **pourcentage** sous chaque nombre (arrondi à l'unité) : dans l'onglet **Stats** (selon le filtre saison / partie / coupe ; remplace la ligne « x matchs joués · … ») et dans l'onglet **Historique** (selon la demi-saison choisie).

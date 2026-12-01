@@ -44,5 +44,17 @@ window.STONETROOPERS_HISTORIQUE = [
     {"date": "2024-11-21", "adversaire": "Curlipes", "nous": 7, "eux": 5, "heure": "20:40", "piste": "B", "lien": "https://softpeelr.com/en/matches/88760"},
     {"date": "2024-11-26", "adversaire": "In the House", "nous": 7, "eux": 5, "heure": "20:40", "piste": "B", "lien": "https://softpeelr.com/en/matches/88762"},
     {"date": "2024-12-03", "adversaire": "Curlingstones", "nous": 5, "eux": 11, "heure": "20:40", "piste": "A", "lien": "https://softpeelr.com/en/matches/88766"}
+  ]},
+  { saison: "2023-24", partie: "2e partie", matchs: [
+    {"date": "2024-01-10", "adversaire": "Pic-à-glace", "nous": 4, "eux": 10, "heure": "20:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/83919"},
+    {"date": "2024-01-17", "adversaire": "Les Lussyfers", "nous": 2, "eux": 11, "heure": "20:00", "piste": "A", "lien": "https://softpeelr.com/en/matches/83924"},
+    {"date": "2024-01-23", "adversaire": "Fun Curl", "nous": 3, "eux": 8, "heure": "20:40", "piste": "B", "lien": "https://softpeelr.com/en/matches/83926"},
+    {"date": "2024-01-31", "adversaire": "The Rockys", "nous": 12, "eux": 3, "heure": "20:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/83932"},
+    {"date": "2024-02-06", "adversaire": "Pierre ? Présent !", "nous": 12, "eux": 6, "heure": "20:40", "piste": "A", "lien": "https://softpeelr.com/en/matches/83937"},
+    {"date": "2024-02-13", "adversaire": "Sitting Curlers", "nous": 8, "eux": 7, "heure": "20:40", "piste": "C", "lien": "https://softpeelr.com/en/matches/83942"},
+    {"date": "2024-02-20", "adversaire": "Housekeepers", "nous": 7, "eux": 7, "heure": "20:40", "piste": "A", "lien": "https://softpeelr.com/en/matches/83946"},
+    {"date": "2024-02-27", "adversaire": "Curlipes", "nous": 8, "eux": 7, "heure": "20:40", "piste": "B", "lien": "https://softpeelr.com/en/matches/83952"},
+    {"date": "2024-03-14", "adversaire": "Juniors A - CCLO", "nous": 5, "eux": 13, "heure": "18:25", "piste": "B", "lien": "https://softpeelr.com/en/matches/83964"},
+    {"date": "2024-03-19", "adversaire": "Pilules", "nous": 8, "eux": 3, "heure": "20:40", "piste": "B", "lien": "https://softpeelr.com/en/matches/83967"}
   ]}
 ];
