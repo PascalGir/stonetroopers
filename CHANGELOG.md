@@ -1,11 +1,16 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.34.1** (1er décembre 2026)
+Version actuelle : **3.35** (1er décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.35 — 1er décembre 2026 · Skip adverse
+- Champ **« Skip adverse (nom et prénom) »** dans la fiche d'un match (administrateur), enregistré dans une nouvelle colonne **Skip adverse** du Google Sheet ; noms déjà saisis proposés en suggestion, et nom repris d'office pour un adversaire déjà rencontré.
+- Ligne « 🥌 Skip adverse : … » sur la carte du match, visible **seulement par l'administrateur** (avec le mot de passe). Absente du message WhatsApp. Aucun numéro de téléphone.
+- Script Google en version 3.35 (`VERSION_SERVEUR`) : à déployer (nouvelle version) pour enregistrer le skip adverse.
 
 ## 3.34.1 — 1er décembre 2026
 - Historique : ajout de la **2e partie de la saison 2023-24** (10 matchs, janvier à mars 2024, source SoftPeelR, tournoi « 2ème tour et Les Finales (2023-2024) ») : 5 victoires, 1 nul, 4 défaites.

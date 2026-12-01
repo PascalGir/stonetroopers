@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.35",
+  "date": "1er décembre 2026",
+  "titre": "Améliorations",
+  "items": [
+   "Nouvelles informations sur les matchs pour l'administrateur."
+  ]
+ },
+ {
   "v": "3.34.1",
   "date": "1er décembre 2026",
   "titre": "Améliorations",

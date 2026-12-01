@@ -143,6 +143,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;width:100%}
 .opp{font-size:17px;font-weight:650}
 .meta{color:var(--muted);font-size:13px}
+.skip-adv{font-size:13px;color:var(--muted);margin-top:3px}
+.skip-adv b{color:var(--ink);font-weight:650}
 .note{color:var(--ink);font-weight:600}
 .note.rouge{color:var(--house)}
 .statusline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
@@ -486,7 +488,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.34.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.35 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -512,6 +514,8 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
       <label>Couleur<select name="notesCouleur"><option value="">Noir</option><option value="rouge">Rouge</option></select></label>
     </div>
     <label class="check"><input type="checkbox" name="replanifier"> À replanifier (date à revoir)</label>
+    <label>Skip adverse (nom et prénom)<input type="text" name="skipAdverse" maxlength="60" list="skipList" autocomplete="off" placeholder="facultatif — visible seulement par l'administrateur"></label>
+    <datalist id="skipList"></datalist>
     <label>Renfort (autre équipe)<input type="text" name="renfort" maxlength="60" list="renfortList" autocomplete="off" placeholder="ex. Daniel — si 2 : Daniel, Marc"></label>
     <datalist id="renfortList"></datalist>
     <label>Phase<select name="phase"><option>1re partie</option><option>2e partie</option><option>Coupe</option></select></label>
@@ -541,7 +545,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=32"></script>
+<script src="nouveautes.js?v=33"></script>
 <script src="historique.js?v=2"></script>
 
 <script>
@@ -814,6 +818,7 @@ function cardHTML(m, opt){
           ${canEdit()?`<button type="button" class="icon-btn" data-act="edit" data-id="${esc(m.id)}" aria-label="Modifier ce match" title="Modifier ce match">✏️</button>`:""}
         </div>
         <div class="meta">${rp?`Initialement prévu le <s>${fmtLong.format(d)} · ${esc(m.heure)}</s>`:`${fmtLong.format(d)} · ${esc(m.heure)}`} · Piste ${esc(m.piste)}${m.notes?` · <span class="note${m.notesCouleur==="rouge"?" rouge":""}">${esc(m.notes)}</span>`:""}</div>
+        ${canEdit() && m.skipAdverse ? `<div class="skip-adv">🥌 Skip adverse : <b>${esc(m.skipAdverse)}</b></div>` : ""}
         ${ff?"":`<div class="statusline">
           <span class="badge">${st.label}</span>
           ${!past?gaugeHTML(m):""}
@@ -1088,7 +1093,7 @@ async function loadLog(btn){
   finally{ logLoading = false; }
 }
 // Version du script Google attendue par cette page (Code.gs : VERSION_SERVEUR)
-const SERVEUR_ATTENDU = "3.31";
+const SERVEUR_ATTENDU = "3.35";
 const versionNum = v => String(v||"0").split(".").map(Number).reduce((a,x,i)=>a + x/Math.pow(1000,i), 0);
 let serveurRecu = null;   // version annoncée par le script lors du dernier chargement réseau
 function checkServeur(){
@@ -1203,6 +1208,8 @@ function openMatch(m){
   mf.forfait.value = (m && forfait(m)) || "";
   mf.phase.value = m ? phase(m) : phaseCourante();
   mf.renfort.value = (m && m.renfort) || "";
+  mf.skipAdverse.value = (m && m.skipAdverse) || "";
+  $("#skipList").innerHTML = [...new Set(state.matches.map(x=>x.skipAdverse).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"fr")).map(n=>`<option value="${esc(n)}">`).join("");
   // Suggestions : prénoms de renfort déjà utilisés
   const deja = [...new Set(state.matches.flatMap(x=>renforts(x)))].sort((a,b)=>a.localeCompare(b,"fr"));
   $("#renfortList").innerHTML = deja.map(n=>`<option value="${esc(n)}">`).join("");
@@ -1214,15 +1221,21 @@ function openMatch(m){
 function closeMatch(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
 $("#addMatch").addEventListener("click", ()=>openMatch(null));
 $("#cancelDlg").addEventListener("click", closeMatch);
+// Skip adverse proposé d'office quand on tape un adversaire déjà rencontré
+mf.adversaire.addEventListener("change", ()=>{
+  if (mf.skipAdverse.value.trim()) return;
+  const deja = state.matches.filter(x=>x.skipAdverse && x.adversaire.trim().toLowerCase()===mf.adversaire.value.trim().toLowerCase()).pop();
+  if (deja) mf.skipAdverse.value = deja.skipAdverse;
+});
 mf.addEventListener("submit", async e=>{
   e.preventDefault();
   const match = { id: editId||undefined, date: mf.date.value, heure: mf.heure.value, piste: mf.piste.value,
     adversaire: mf.adversaire.value.trim(), notes: mf.notes.value.trim(), notesCouleur: mf.notesCouleur.value, replanifier: mf.replanifier.checked, forfait: mf.forfait.value, phase: mf.phase.value,
-      renfort: mf.renfort.value.split(",").map(x=>x.trim()).filter(Boolean).join(", ") };
+      renfort: mf.renfort.value.split(",").map(x=>x.trim()).filter(Boolean).join(", "), skipAdverse: mf.skipAdverse.value.trim() };
   if (!match.date || !match.adversaire) return;
   if (editId){
     const m = state.matches.find(x=>x.id===editId);
-    if (m) Object.assign(m, {date:match.date, heure:match.heure, piste:match.piste, adversaire:match.adversaire, notes:match.notes, notesCouleur:match.notesCouleur, replanifier:match.replanifier, forfait:match.forfait, renfort:match.renfort, phase:match.phase});
+    if (m) Object.assign(m, {date:match.date, heure:match.heure, piste:match.piste, adversaire:match.adversaire, notes:match.notes, notesCouleur:match.notesCouleur, replanifier:match.replanifier, forfait:match.forfait, renfort:match.renfort, phase:match.phase, skipAdverse:match.skipAdverse});
     closeMatch(); render();
     later(()=>postCapitaine({action:"saveMatch", match}), "Match modifié");
   } else {
