@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.35** (1er décembre 2026)
+Version actuelle : **3.35.1** (1er décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.35.1 — 1er décembre 2026
+- La ligne « 🥌 Skip adverse : … » est désormais **visible par tous** sur la carte du match (la saisie reste réservée à l'administrateur). Toujours sans numéro de téléphone, et absente du message WhatsApp.
 
 ## 3.35 — 1er décembre 2026 · Skip adverse
 - Champ **« Skip adverse (nom et prénom) »** dans la fiche d'un match (administrateur), enregistré dans une nouvelle colonne **Skip adverse** du Google Sheet ; noms déjà saisis proposés en suggestion, et nom repris d'office pour un adversaire déjà rencontré.

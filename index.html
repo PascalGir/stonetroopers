@@ -488,7 +488,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.35 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.35.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -514,7 +514,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
       <label>Couleur<select name="notesCouleur"><option value="">Noir</option><option value="rouge">Rouge</option></select></label>
     </div>
     <label class="check"><input type="checkbox" name="replanifier"> À replanifier (date à revoir)</label>
-    <label>Skip adverse (nom et prénom)<input type="text" name="skipAdverse" maxlength="60" list="skipList" autocomplete="off" placeholder="facultatif — visible seulement par l'administrateur"></label>
+    <label>Skip adverse (nom et prénom)<input type="text" name="skipAdverse" maxlength="60" list="skipList" autocomplete="off" placeholder="facultatif — visible par tous"></label>
     <datalist id="skipList"></datalist>
     <label>Renfort (autre équipe)<input type="text" name="renfort" maxlength="60" list="renfortList" autocomplete="off" placeholder="ex. Daniel — si 2 : Daniel, Marc"></label>
     <datalist id="renfortList"></datalist>
@@ -545,7 +545,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=33"></script>
+<script src="nouveautes.js?v=34"></script>
 <script src="historique.js?v=2"></script>
 
 <script>
@@ -818,7 +818,7 @@ function cardHTML(m, opt){
           ${canEdit()?`<button type="button" class="icon-btn" data-act="edit" data-id="${esc(m.id)}" aria-label="Modifier ce match" title="Modifier ce match">✏️</button>`:""}
         </div>
         <div class="meta">${rp?`Initialement prévu le <s>${fmtLong.format(d)} · ${esc(m.heure)}</s>`:`${fmtLong.format(d)} · ${esc(m.heure)}`} · Piste ${esc(m.piste)}${m.notes?` · <span class="note${m.notesCouleur==="rouge"?" rouge":""}">${esc(m.notes)}</span>`:""}</div>
-        ${canEdit() && m.skipAdverse ? `<div class="skip-adv">🥌 Skip adverse : <b>${esc(m.skipAdverse)}</b></div>` : ""}
+        ${m.skipAdverse ? `<div class="skip-adv">🥌 Skip adverse : <b>${esc(m.skipAdverse)}</b></div>` : ""}
         ${ff?"":`<div class="statusline">
           <span class="badge">${st.label}</span>
           ${!past?gaugeHTML(m):""}
