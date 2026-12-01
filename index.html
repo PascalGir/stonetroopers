@@ -361,6 +361,8 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 .h-tile b{display:block;font-size:22px;font-variant-numeric:tabular-nums;line-height:1.1}
 .h-tile span{font-size:12px;color:var(--muted);font-weight:600}
 .h-tile.win b{color:var(--ok)} .h-tile.loss b{color:var(--bad)}
+.h-tile .pct{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:1px 0 2px;font-variant-numeric:tabular-nums}
+.h-tile.win .pct{color:var(--ok)} .h-tile.loss .pct{color:var(--bad)}
 .h-note{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.5}
 .h-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-2px;padding:2px}
 .h-chips button{white-space:nowrap;flex:none}
@@ -484,7 +486,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.33 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.34 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -539,7 +541,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=30"></script>
+<script src="nouveautes.js?v=31"></script>
 <script src="historique.js?v=1"></script>
 
 <script>
@@ -723,7 +725,7 @@ function renderStats(){
   const joues = state.matches.filter(m=>hasScore(m) && dansFiltre(m));
   const res = m => ({win:1, loss:-1, draw:0})[result(m)[0]];
   const v = joues.filter(m=>res(m)>0).length, d = joues.filter(m=>res(m)<0).length, n = joues.length - v - d;
-  let html = `<p class="stats-phase">${LIB_FILTRE[filtreActif()]}</p><p class="stats-sum"><b>${joues.length}</b> match${joues.length>1?"s":""} joué${joues.length>1?"s":""} · <b>${v}</b> victoire${v>1?"s":""} · <b>${d}</b> défaite${d>1?"s":""}${n?` · <b>${n}</b> nul${n>1?"s":""}`:""}</p>`;
+  let html = `<p class="stats-phase">${LIB_FILTRE[filtreActif()]}</p>${tuilesHTML(joues.length, v, n, d)}`;
   const avecCompo = state.matches.filter(m=>hasCompo(m) && dansFiltre(m));
   if (!avecCompo.length){
     html += `<p>Les statistiques par joueur apparaîtront dès qu'une composition sera saisie sur un match terminé.</p>`;
@@ -834,6 +836,18 @@ function resultRow(m){
     </button>${open?`<div class="res-detail">${cardHTML(m)}</div>`:""}`;
 }
 
+/* Bilan en tuiles : nombre + pourcentage (v3.34) */
+function pct(x, total){ return total ? Math.round(100*x/total) + "\u202f%" : "–"; }
+function tuilesHTML(total, v, n, d, joue){
+  const pl = (k, mot) => mot + (k>1 ? "s" : "");
+  return `<div class="h-sum">
+    <div class="h-tile"><b>${total}</b><span class="pct">&nbsp;</span><span>${pl(total,"match")}${joue?" "+pl(total,joue):""}</span></div>
+    <div class="h-tile win"><b>${v}</b><span class="pct">${pct(v,total)}</span><span>${pl(v,"victoire")}</span></div>
+    <div class="h-tile"><b>${n}</b><span class="pct">${pct(n,total)}</span><span>${pl(n,"nul")}</span></div>
+    <div class="h-tile loss"><b>${d}</b><span class="pct">${pct(d,total)}</span><span>${pl(d,"défaite")}</span></div>
+  </div>`;
+}
+
 /* ── Historique des demi-saisons terminées (v3.32) ── */
 const HISTO = Array.isArray(window.STONETROOPERS_HISTORIQUE) ? window.STONETROOPERS_HISTORIQUE : [];
 let vue = "planning", histoFiltre = "tout";
@@ -856,7 +870,7 @@ function renderHisto(){
   const vrais = tous.filter(m=>!m.bye);
   const best = vrais.filter(m=>m.nous>m.eux).sort((x,y)=>(y.nous-y.eux)-(x.nous-x.eux))[0];
   let html = `<div class="phase-chips h-chips" role="group" aria-label="Demi-saison"><button type="button" data-act="hfiltre" data-v="tout" aria-pressed="${histoFiltre==="tout"}">Tout</button>${HISTO.map(h=>`<button type="button" data-act="hfiltre" data-v="${esc(hCle(h))}" aria-pressed="${histoFiltre===hCle(h)}">${esc(h.saison)} · ${esc(h.partie.replace(" partie",""))}</button>`).join("")}</div>`;
-  html += `<div class="h-sum"><div class="h-tile"><b>${tous.length}</b><span>matchs</span></div><div class="h-tile win"><b>${b.v}</b><span>victoires</span></div><div class="h-tile"><b>${b.n}</b><span>nuls</span></div><div class="h-tile loss"><b>${b.d}</b><span>défaites</span></div></div>`;
+  html += tuilesHTML(tous.length, b.v, b.n, b.d);
   html += `<p class="h-note">${b.bye?`dont ${b.bye} bye${b.bye>1?"s":""} (victoire attribuée 6–0) · `:""}Pierres marquées : <b>${b.pour}</b> pour, <b>${b.contre}</b> contre${best?`<br>Plus large victoire : <b>${best.nous}–${best.eux}</b> vs ${esc(best.adversaire)} (${fmtHisto.format(parseDate(best.date))})`:""}</p>`;
   html += blocs.map(h=>{ const bb=hBilan(h.matchs); return `<div class="h-block"><div class="h-head"><h3>${esc(h.saison)} · ${esc(h.partie)}</h3><span class="h-rec">${hRecHTML(bb)}</span></div><div class="forme">${h.matchs.map(m=>{const [c,l]=hRes(m);return `<span class="f ${c}" title="${esc(m.bye?"Bye":m.adversaire)}">${l}</span>`;}).join("")}</div><div class="results">${[...h.matchs].reverse().map(hRow).join("")}</div></div>`; }).join("");
   // Face-à-face : adversaires rencontrés au moins 2 fois

@@ -1,11 +1,15 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.33** (30 novembre 2026)
+Version actuelle : **3.34** (1er décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.34 — 1er décembre 2026 · Pourcentages
+- Bilan en 4 tuiles (Matchs, Victoires, Nuls, Défaites) avec le **pourcentage** sous chaque nombre (arrondi à l'unité) : dans l'onglet **Stats** (selon le filtre saison / partie / coupe ; remplace la ligne « x matchs joués · … ») et dans l'onglet **Historique** (selon la demi-saison choisie).
+- Aucun changement du script Google.
 
 ## 3.33 — 30 novembre 2026 · Onglet Stats
 - Troisième onglet **📊 Stats**, visible seulement par l'administrateur (éditeur avec le mot de passe) : **Statistiques** et **Journal des présences** y sont regroupés, avec la mention « 🔒 Onglet visible seulement par l'administrateur ».
