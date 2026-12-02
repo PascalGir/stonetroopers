@@ -206,6 +206,7 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .situ summary{cursor:pointer;font-weight:650;font-size:14px}
 .situ summary span{font-weight:500;color:var(--muted)}
 .situ[open] summary{margin-bottom:8px}
+.err-bar[hidden]{display:none}
 .err-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;gap:10px;align-items:center;background:var(--p-non-bg);color:var(--p-non-ink);border:1.5px solid var(--p-non-line);border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:var(--shadow);z-index:11}
 .err-bar p{margin:0;flex:1}.err-bar .x{background:none;border:0;font-size:18px;color:inherit;cursor:pointer}
 .srv-warn{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--p-inc-bg);color:var(--p-inc-ink);border:1.5px solid var(--p-inc-line);font-size:14px;line-height:1.45}
@@ -499,7 +500,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.38 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.38.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -562,7 +563,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=38"></script>
+<script src="nouveautes.js?v=39"></script>
 <script src="historique.js?v=3"></script>
 
 <script>

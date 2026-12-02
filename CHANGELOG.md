@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.38** (2 décembre 2026)
+Version actuelle : **3.38.1** (2 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.38.1 — 2 décembre 2026
+- Correction : le bandeau d'erreur (vide) s'affichait en permanence en bas de la page ; il n'apparaît plus qu'en cas d'échec d'un enregistrement.
 
 ## 3.38 — 2 décembre 2026 · Simplicité et effectif
 - **Alerte sous-effectif** (EV-10, visible par tous) : bandeau rouge en haut du planning pour chaque match des 7 prochains jours (non joué, non replanifié, sans forfait) avec 3 présents ou moins, renforts compris : « ⚠️ Il manque x joueur(s) pour … : y présents sur 4 », liste de ceux qui n'ont pas répondu (hors congés) et bouton « Voir le match ».
