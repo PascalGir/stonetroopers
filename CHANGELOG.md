@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.37** (2 décembre 2026)
+Version actuelle : **3.37.1** (2 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.37.1 — 2 décembre 2026
+- Les boutons « Partager la victoire » et « Partager sur WhatsApp » (défaite) n'apparaissent plus que sur le **dernier match joué** (le plus récent avec un score ou un forfait).
 
 ## 3.37 — 2 décembre 2026 · Message après une défaite
 - Bouton **« Partager sur WhatsApp »** sous le score d'une défaite (visible par tous) : « 🥌 4 – 9 face à … », « Chaque end nous fait progresser : merci à tous pour ce match ! », « Prochain match : mardi 8 décembre contre …, on y croit ! » (ou « On y croit pour le prochain match ! » s'il n'y en a plus), puis le lien compact `lien.html`. Aucun prénom.

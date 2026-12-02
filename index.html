@@ -490,7 +490,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.37 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.37.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -547,7 +547,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=36"></script>
+<script src="nouveautes.js?v=37"></script>
 <script src="historique.js?v=3"></script>
 
 <script>
@@ -688,11 +688,11 @@ function compoBlock(m){
 }
 function scoreBlock(m){
   const f = forfait(m);
-  if (f) return `<div class="score"><span>Résultat :</span><span class="res ${f==="eux"?"win":"loss"}">${f==="eux"?"Forfait de l'adversaire · Victoire":"Forfait StoneTroopers · Défaite"}</span></div>${f==="eux"?victoireBtn(m):""}`;
+  if (f) return `<div class="score"><span>Résultat :</span><span class="res ${f==="eux"?"win":"loss"}">${f==="eux"?"Forfait de l'adversaire · Victoire":"Forfait StoneTroopers · Défaite"}</span></div>${f==="eux"&&estDernierJoue(m)?victoireBtn(m):""}`;
   if (hasScore(m) && !editingScore.has(m.id)){
     const [cls,txt] = result(m);
     return `<div class="score"><span>Score :</span><span class="res ${cls}">${Number(m.scoreNous)} – ${Number(m.scoreEux)} · ${txt}</span>
-      ${canEdit()?`<button type="button" class="btn small" data-act="editScore" data-id="${esc(m.id)}">Modifier</button>`:""}</div>${cls==="win"?victoireBtn(m):cls==="loss"?defaiteBtn(m):""}`;
+      ${canEdit()?`<button type="button" class="btn small" data-act="editScore" data-id="${esc(m.id)}">Modifier</button>`:""}</div>${!estDernierJoue(m)?"":cls==="win"?victoireBtn(m):cls==="loss"?defaiteBtn(m):""}`;
   }
   // Saisie du score réservée aux éditeurs (config.js)
   if (!canEdit()) return "";
@@ -767,6 +767,11 @@ function waVictoire(m){
   l.push("Merci à tous, on remet ça au prochain match 🎉");
   l.push("", `👉 ${new URL("lien.html", location.href).href}`);  // page relais sans image d'aperçu : lien compact dans WhatsApp
   return l.join("\n");
+}
+// Boutons de partage du résultat : seulement sur le dernier match joué (v3.37.1)
+function estDernierJoue(m){
+  const d = [...state.matches].filter(hasScore).sort((a,b)=>b.date.localeCompare(a.date))[0];
+  return !!d && d.id===m.id;
 }
 // Message d'encouragement après une défaite (v3.37) : score, remerciement, prochain match
 function prochainApres(m){
