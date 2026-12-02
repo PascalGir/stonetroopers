@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StoneTroopers - Planning</title>
 <meta name="description" content="Matchs de curling et disponibilités de l'équipe StoneTroopers, saison 2026-27">
+<script>/* EV-19 : thème choisi sur l'appareil, appliqué avant l'affichage */try{var t=JSON.parse(localStorage.getItem("st_theme")||'"auto"');if(t==="light"||t==="dark")document.documentElement.dataset.theme=t;}catch(e){}</script>
 <meta name="theme-color" content="#dcecf8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c1d30" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -81,6 +82,23 @@ h2{font-size:13px;margin:26px 0 10px;color:var(--muted);font-weight:700;text-tra
 .empty{color:var(--muted);text-align:center;padding:24px 0}
 footer{margin-top:30px;font-size:12px;color:var(--muted);text-align:center}
 footer a{color:inherit}
+.theme-sw{display:inline-flex;gap:2px;background:var(--surface-2);border:1px solid var(--line);border-radius:99px;padding:2px;margin:10px auto 0}
+.theme-sw button{font:inherit;font-size:12px;font-weight:650;border:0;background:transparent;color:var(--muted);padding:4px 10px;border-radius:99px;cursor:pointer}
+.theme-sw button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
+.h-head .bilan-btn{margin-left:auto;margin-right:8px}
+#bilanDlg .bl-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+#bilanDlg h3{margin:0 0 10px}
+#bilanDlg ul{list-style:none;margin:10px 0 0;padding:0;font-size:14px;line-height:1.5}
+#bilanDlg li{padding:5px 0;border-top:1px solid var(--line)}
+#bilanDlg li:first-child{border-top:0}
+#bilanDlg .cmp{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+#bilanDlg .cmp h4{margin:0 0 6px;font-size:14px}
+#bilanDlg .cmp p{margin:0;font-size:13px;color:var(--muted)}
+#bilanDlg .cmp-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+#bilanDlg .cmp-row:first-of-type{border-top:0}
+#bilanDlg .tend{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;min-width:58px;text-align:center}
+#bilanDlg .tend.up{background:var(--ok-bg);color:var(--ok)} #bilanDlg .tend.down{background:var(--bad-bg);color:var(--bad)} #bilanDlg .tend.eq{background:var(--surface-2);color:var(--muted)}
+#bilanDlg .actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
 .linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 #news{width:min(560px,calc(100% - 24px))}
 .news-body{padding:18px;display:grid;gap:10px;max-height:min(70vh,640px);overflow:auto}
@@ -516,7 +534,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.39.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.40 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -562,6 +580,9 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
   </form>
 </dialog>
 
+<dialog id="bilanDlg" aria-labelledby="bilanTitle">
+  <div id="bilanBody"></div>
+</dialog>
 <dialog id="multiDlg" aria-labelledby="multiTitle">
   <form method="dialog" id="multiForm">
     <h3 id="multiTitle">Répondre pour plusieurs matchs</h3>
@@ -593,7 +614,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=41"></script>
+<script src="nouveautes.js?v=42"></script>
 <script src="historique.js?v=3"></script>
 
 <script>
@@ -956,12 +977,68 @@ function renderHisto(){
   let html = `<div class="phase-chips h-chips" role="group" aria-label="Demi-saison"><button type="button" data-act="hfiltre" data-v="tout" aria-pressed="${histoFiltre==="tout"}">Tout</button>${HISTO.map(h=>`<button type="button" data-act="hfiltre" data-v="${esc(hCle(h))}" aria-pressed="${histoFiltre===hCle(h)}">${esc(h.saison)} · ${esc(h.partie.replace(" partie",""))}</button>`).join("")}</div>`;
   html += tuilesHTML(tous.length, b.v, b.n, b.d);
   html += `<p class="h-note">${b.bye?`dont ${b.bye} bye${b.bye>1?"s":""} (victoire attribuée 6–0) · `:""}Pierres marquées : <b>${b.pour}</b> pour, <b>${b.contre}</b> contre${best?`<br>Plus large victoire : <b>${best.nous}–${best.eux}</b> vs ${esc(best.adversaire)} (${fmtHisto.format(parseDate(best.date))})`:""}</p>`;
-  html += blocs.map(h=>{ const bb=hBilan(h.matchs); return `<div class="h-block"><div class="h-head"><h3>${esc(h.saison)} · ${esc(h.partie)}</h3><span class="h-rec">${hRecHTML(bb)}</span></div>${Array.isArray(h.equipe)&&h.equipe.length?`<p class="h-team">👥 Équipe : <b>${h.equipe.map(esc).join(" · ")}</b></p>`:""}<div class="forme">${h.matchs.map(m=>{const [c,l]=hRes(m);return `<span class="f ${c}" title="${esc(m.bye?"Bye":m.adversaire)}">${l}</span>`;}).join("")}</div><div class="results">${[...h.matchs].reverse().map(hRow).join("")}</div></div>`; }).join("");
+  html += blocs.map(h=>{ const bb=hBilan(h.matchs); return `<div class="h-block"><div class="h-head"><h3>${esc(h.saison)} · ${esc(h.partie)}</h3><button type="button" class="btn small bilan-btn" data-act="bilan" data-k="${esc(hCle(h))}">🏁 Bilan</button><span class="h-rec">${hRecHTML(bb)}</span></div>${Array.isArray(h.equipe)&&h.equipe.length?`<p class="h-team">👥 Équipe : <b>${h.equipe.map(esc).join(" · ")}</b></p>`:""}<div class="forme">${h.matchs.map(m=>{const [c,l]=hRes(m);return `<span class="f ${c}" title="${esc(m.bye?"Bye":m.adversaire)}">${l}</span>`;}).join("")}</div><div class="results">${[...h.matchs].reverse().map(hRow).join("")}</div></div>`; }).join("");
   // Face-à-face : adversaires rencontrés au moins 2 fois
   const adv = {}; vrais.forEach(m=>{ (adv[m.adversaire] ||= []).push(m); });
   const ff = Object.entries(adv).filter(([,ms])=>ms.length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],"fr"));
   if (ff.length) html += `<div class="h-block h-ff"><div class="h-head"><h3>Face-à-face</h3><span class="h-rec">adversaires rencontrés 2 fois ou plus</span></div><div class="results"><table><thead><tr><th>Adversaire</th><th style="text-align:right">Bilan</th><th style="text-align:right">Pierres</th></tr></thead><tbody>${ff.map(([a,ms])=>{const x=hBilan(ms);return `<tr><td>${esc(a)}</td><td class="n h-rec">${hRecHTML(x)}</td><td class="n">${x.pour}–${x.contre}</td></tr>`;}).join("")}</tbody></table></div></div>`;
   $("#histo").innerHTML = HISTO.length ? html : '<div class="empty">Pas encore d\'historique.</div>';
+}
+// EV-19 : Auto (réglage du téléphone), Clair ou Sombre, mémorisé sur l'appareil
+function appliquerTheme(t){
+  store.set("theme", t);
+  if (t==="light"||t==="dark") document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+  $$(".theme-sw button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.v===t)));
+}
+// EV-24 : bilan d'une demi-saison, à partager
+function bilanDe(h){
+  const b = hBilan(h.matchs), n = h.matchs.length, vrais = h.matchs.filter(m=>!m.bye);
+  const best = vrais.filter(m=>m.nous>m.eux).sort((x,y)=>(y.nous-y.eux)-(x.nous-x.eux))[0];
+  let serie=0, cur=0; vrais.forEach(m=>{ cur = m.nous>m.eux ? cur+1 : 0; serie=Math.max(serie,cur); });
+  const serres = vrais.filter(m=>Math.abs(m.nous-m.eux)<=2).length;
+  const moy = x => (x/(vrais.length||1)).toFixed(1).replace(".",",");
+  return {b, n, best, serie, serres, nv:vrais.length, pour:moy(b.pour), contre:moy(b.contre)};
+}
+function waBilan(h, x){
+  const l = [`🏁 *Bilan StoneTroopers · ${h.saison} · ${h.partie}*`,
+    `${x.n} matchs : ${x.b.v} victoire${x.b.v>1?"s":""} · ${x.b.n} nul${x.b.n>1?"s":""} · ${x.b.d} défaite${x.b.d>1?"s":""} (${pct(x.b.v,x.n)} de victoires)`];
+  if (x.best) l.push(`🏆 Plus large victoire : ${x.best.nous}–${x.best.eux} face à ${x.best.adversaire}`);
+  if (x.serie>1) l.push(`🔥 Meilleure série : ${x.serie} victoires de suite`);
+  l.push(`🥌 Pierres par match : ${x.pour} pour, ${x.contre} contre`);
+  l.push(`🤏 Matchs serrés (2 pierres ou moins) : ${x.serres}`);
+  l.push("", "Merci à tous pour cette demi-saison ! 💪", "", `👉 ${new URL("partage.html", location.href).href}`);
+  return l.join("\n");
+}
+// Comparaison avec la même partie de la saison précédente (pastilles de tendance)
+function saisonAvant(s){ const a=parseInt(String(s).slice(0,4),10); return isNaN(a)?"":`${a-1}-${String(a).slice(2)}`; }
+function comparaisonHTML(h, x){
+  const avant = saisonAvant(h.saison), hp = HISTO.find(y=>y.saison===avant && y.partie===h.partie);
+  if (!hp) return `<div class="cmp"><h4>📈 Par rapport à ${esc(avant)} · ${esc(h.partie)}</h4><p>Pas de demi-saison comparable dans l'historique.</p></div>`;
+  const y = bilanDe(hp), num = v=>Number(String(v).replace(",","."));
+  const fx = v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1).replace(".",",");
+  const ligne = (lbl, val, d, mieux, txt) => { const c = d===0 ? "eq" : (mieux ? "up" : "down"); const fl = d===0 ? "=" : (d>0?"▲":"▼");
+    return `<div class="cmp-row"><span>${lbl}</span><span><b>${val}</b><span class="tend ${c}">${fl} ${txt}</span></span></div>`; };
+  const pv = Math.round(100*x.b.v/x.n), pa = Math.round(100*y.b.v/y.n), dv = pv-pa;
+  const dp = Math.round((num(x.pour)-num(y.pour))*10)/10;
+  const dc = Math.round((num(x.contre)-num(y.contre))*10)/10, ds = x.serres-y.serres;
+  return `<div class="cmp"><h4>📈 Par rapport à ${esc(hp.saison)} · ${esc(hp.partie)}</h4>
+    ${ligne("Victoires", pv+"\u202f%", dv, dv>0, (dv>0?"+":dv<0?"−":"")+Math.abs(dv)+" pts")}
+    ${ligne("Pierres marquées / match", x.pour, dp, dp>0, fx(dp))}
+    ${ligne("Pierres encaissées / match", x.contre, dc, dc<0, fx(dc))}
+    ${ligne("Matchs serrés", x.serres, ds, ds>0, (ds>0?"+":ds<0?"−":"")+Math.abs(ds))}</div>`;
+}
+function ouvrirBilan(k){
+  const h = HISTO.find(x=>hCle(x)===k); if (!h) return;
+  const x = bilanDe(h);
+  const pres = h.presences && Object.keys(h.presences).length ? `<li>👥 Présences : ${Object.entries(h.presences).map(([p,c])=>`${esc(p)} ${c}`).join(" · ")}</li>` : "";
+  $("#bilanBody").innerHTML = `<div class="bl-card"><h3 id="bilanTitle">🏁 Bilan ${esc(h.saison)} · ${esc(h.partie)}</h3>${tuilesHTML(x.n, x.b.v, x.b.n, x.b.d)}<ul>
+    ${x.best?`<li>🏆 Plus large victoire : <b>${x.best.nous}–${x.best.eux}</b> face à ${esc(x.best.adversaire)}</li>`:""}
+    ${x.serie>1?`<li>🔥 Meilleure série : <b>${x.serie} victoires</b> de suite</li>`:""}
+    <li>🥌 Pierres par match : <b>${x.pour}</b> pour, <b>${x.contre}</b> contre</li>
+    <li>🤏 Matchs serrés (2 pierres ou moins) : <b>${x.serres}</b> sur ${x.nv}</li>${pres}</ul>${comparaisonHTML(h, x)}</div>
+    <div class="actions"><button type="button" class="btn" id="bilanClose">Fermer</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(waBilan(h,x))}" target="_blank" rel="noopener">${WA_ICON}Partager sur WhatsApp</a></div>`;
+  $("#bilanClose").onclick = ()=>{ const d=$("#bilanDlg"); d.close ? d.close() : d.removeAttribute("open"); };
+  const d=$("#bilanDlg"); d.showModal ? d.showModal() : d.setAttribute("open","");
 }
 function setVue(v){
   vue = v; document.body.dataset.vue = v;
@@ -970,6 +1047,7 @@ function setVue(v){
   window.scrollTo(0,0);
 }
 function initHisto(){
+  appliquerTheme(store.get("theme","auto"));
   if (!HISTO.length) return;
   const sec = $("#secHisto"); sec.hidden = false;
   $("#viewTabs").hidden = false;
@@ -1177,7 +1255,7 @@ async function loadLog(btn){
   finally{ logLoading = false; }
 }
 // Version du script Google attendue par cette page (Code.gs : VERSION_SERVEUR)
-const SERVEUR_ATTENDU = "3.35";
+const SERVEUR_ATTENDU = "3.40";
 const versionNum = v => String(v||"0").split(".").map(Number).reduce((a,x,i)=>a + x/Math.pow(1000,i), 0);
 let serveurRecu = null;   // version annoncée par le script lors du dernier chargement réseau
 function checkServeur(){
@@ -1373,6 +1451,8 @@ document.addEventListener("click", e=>{
     if (a==="loadLog"){ loadLog(act); return; }
     if (a==="phase"){ phaseFiltre = act.dataset.v; store.set("phaseFiltre", phaseFiltre); render(); return; }
     if (a==="vue"){ setVue(act.dataset.v); return; }
+    if (a==="theme"){ appliquerTheme(act.dataset.v); return; }
+    if (a==="bilan"){ ouvrirBilan(act.dataset.k); return; }
     if (a==="multi"){ ouvrirMulti(); return; }
     if (a==="undo"){ const f=undoFn; undoFn=null; $("#undoBar").hidden=true; clearTimeout(undoT); if (f) f(); return; }
     if (a==="voirMatch"){ const el=document.querySelector(`article [data-id="${CSS.escape(act.dataset.id)}"]`); if (el) el.closest("article").scrollIntoView({behavior:"smooth",block:"center"}); return; }

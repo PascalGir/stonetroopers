@@ -31,7 +31,7 @@ const COLS_COMPO = ['Lanceur 1', 'Lanceur 2', 'Lanceur 3', 'Lanceur 4', 'Skip'];
 // Mémoire du script : évite de relire le Sheet à chaque visite.
 // Elle est vidée à chaque enregistrement depuis la page et à chaque modification à la main dans le Sheet.
 // Version du script : le site vérifie qu'elle correspond à celle qu'il attend (alerte pour l'administrateur sinon)
-const VERSION_SERVEUR = '3.35';
+const VERSION_SERVEUR = '3.40';
 const CACHE_CLE = 'data_' + VERSION_SERVEUR;
 const CACHE_SECONDES = 3600;
 function viderCache_() {
@@ -53,6 +53,12 @@ function doGet() {
   }
 }
 
+// Début de la saison en cours : 1er août (les saisons passées sont dans l'Historique du site)
+function debutSaison_(tz) {
+  const t = Utilities.formatDate(new Date(), tz, 'yyyy-MM').split('-').map(Number);
+  return (t[1] >= 8 ? t[0] : t[0] - 1) + '-08-01';
+}
+
 function lireTout_() {
   const ss = SpreadsheetApp.getActive();
   const tz = ss.getSpreadsheetTimeZone();
@@ -64,6 +70,7 @@ function lireTout_() {
   const mSheet = feuille_(ONGLET_MATCHS);
   const entetes = entetes_(mSheet);
   const matches = [];
+  const debut = debutSaison_(tz);   // EV-18 : seulement la saison en cours (dès le 1er août)
   if (mSheet.getLastRow() >= 2) {
     const range = mSheet.getRange(2, 1, mSheet.getLastRow() - 1, entetes.length);
     const vals = range.getValues();
@@ -72,6 +79,7 @@ function lireTout_() {
       const o = {}, d = {};
       entetes.forEach(function (h, k) { o[h] = r[k]; d[h] = disp[i][k]; });
       if (!o['ID'] || !(o['Date'] instanceof Date)) return;
+      if (Utilities.formatDate(o['Date'], tz, 'yyyy-MM-dd') < debut) return;
       const dispo = {};
       joueurs.forEach(function (j) { if (j.nom in o) dispo[j.nom] = String(o[j.nom] || '').trim(); });
       matches.push({

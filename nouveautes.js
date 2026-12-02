@@ -1,6 +1,16 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.40",
+  "date": "2 décembre 2026",
+  "titre": "Nouveautés",
+  "items": [
+   "Thème <b>Auto / Clair / Sombre</b> au choix en bas de page.",
+   "Historique : bouton <b>🏁 Bilan</b> pour chaque demi-saison, avec la comparaison à la saison d'avant, à partager sur WhatsApp.",
+   "Chargement plus léger."
+  ]
+ },
+ {
   "v": "3.39.1",
   "date": "2 décembre 2026",
   "titre": "Améliorations",
