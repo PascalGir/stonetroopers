@@ -1,11 +1,17 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.38.1** (2 décembre 2026)
+Version actuelle : **3.39** (2 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.39 — 2 décembre 2026 · Répondre plus vite
+- **Réponse pour plusieurs matchs** (EV-12) : bouton « ✅ Répondre pour plusieurs matchs » sous « Je suis » (dès 2 matchs à venir) ; liste des matchs à venir avec la réponse actuelle, matchs sans réponse cochés d'office, raccourcis Sans réponse / Ce mois-ci / Tous / Aucun, choix Présent / Incertain / Absent, « Valider (n matchs) ». Envois l'un après l'autre.
+- **Annuler sa dernière réponse** (EV-13) : barre « Présent · joueur · vs adversaire — Annuler » pendant 6 secondes après chaque réponse (ou « Présent pour 3 matchs » après une réponse groupée, qui remet toutes les réponses d'avant).
+- **WhatsApp sur chaque match** (EV-14) : icône WhatsApp à côté du 📅 sur chaque match à venir (même message que pour le prochain match, qui garde son grand bouton).
+- Aucun changement du script Google.
 
 ## 3.38.1 — 2 décembre 2026
 - Correction : le bandeau d'erreur (vide) s'affichait en permanence en bas de la page ; il n'apparaît plus qu'en cas d'échec d'un enregistrement.

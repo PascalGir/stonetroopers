@@ -141,6 +141,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .datebox .n{font-size:24px;font-weight:700;line-height:1.1}
 .datebox .m{font-size:12px;color:var(--muted)}
 .top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;width:100%}
+.ic-grp{margin-left:auto;display:inline-flex;align-items:baseline;white-space:nowrap}
+.ic-grp .icon-btn{margin-left:0}
 .opp{font-size:17px;font-weight:650}
 .meta{color:var(--muted);font-size:13px}
 .skip-adv{font-size:13px;color:var(--muted);margin-top:3px}
@@ -207,6 +209,20 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .situ summary span{font-weight:500;color:var(--muted)}
 .situ[open] summary{margin-bottom:8px}
 .err-bar[hidden]{display:none}
+.undo-bar[hidden]{display:none}
+.undo-bar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.undo-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;display:flex;gap:12px;align-items:center;background:var(--ink);color:var(--bg);border-radius:12px;padding:9px 10px 9px 14px;font-size:14px;box-shadow:var(--shadow);z-index:10;max-width:calc(100% - 24px)}
+.undo-bar button{font:inherit;font-weight:700;background:none;border:0;color:var(--accent-ink);background:var(--accent);border-radius:8px;padding:5px 10px;cursor:pointer}
+.icon-btn.wa-ic{color:#1f8a55}.icon-btn.wa-ic svg{width:17px;height:17px;vertical-align:-3px}
+#multiDlg .ml{display:flex;flex-direction:column;gap:2px;max-height:46vh;overflow:auto;margin:8px 0 12px;border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+#multiDlg .ml label{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px;cursor:pointer}
+#multiDlg .ml label:first-child{border-top:0}
+#multiDlg .ml small{color:var(--muted)}
+#multiDlg .quick{display:flex;gap:6px;flex-wrap:wrap}
+#multiDlg .rep{display:flex;gap:6px;margin:4px 0 14px}
+#multiDlg .rep label{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 4px;font-weight:650;font-size:14px;cursor:pointer}
+#multiDlg .rep input{position:absolute;opacity:0;pointer-events:none}
+#multiDlg .rep label:has(input:checked){border-color:var(--accent);background:var(--p-acc-bg);color:var(--p-acc-ink)}
 .err-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;gap:10px;align-items:center;background:var(--p-non-bg);color:var(--p-non-ink);border:1.5px solid var(--p-non-line);border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:var(--shadow);z-index:11}
 .err-bar p{margin:0;flex:1}.err-bar .x{background:none;border:0;font-size:18px;color:inherit;cursor:pointer}
 .srv-warn{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--p-inc-bg);color:var(--p-inc-ink);border:1.5px solid var(--p-inc-line);font-size:14px;line-height:1.45}
@@ -500,7 +516,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.38.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.39 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -546,6 +562,20 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
   </form>
 </dialog>
 
+<dialog id="multiDlg" aria-labelledby="multiTitle">
+  <form method="dialog" id="multiForm">
+    <h3 id="multiTitle">Répondre pour plusieurs matchs</h3>
+    <div class="quick"><button type="button" class="btn small" data-q="sans">Sans réponse</button><button type="button" class="btn small" data-q="mois">Ce mois-ci</button><button type="button" class="btn small" data-q="tous">Tous</button><button type="button" class="btn small" data-q="aucun">Aucun</button></div>
+    <div class="ml" id="multiList"></div>
+    <div class="rep">
+      <label><input type="radio" name="rep" value="Oui" checked>✓ Présent</label>
+      <label><input type="radio" name="rep" value="Incertain">… Incertain</label>
+      <label><input type="radio" name="rep" value="Non">✕ Absent</label>
+    </div>
+    <div class="actions"><button type="button" class="btn" id="multiCancel">Annuler</button><button type="submit" class="btn primary" id="multiOk">Valider</button></div>
+  </form>
+</dialog>
+<div class="undo-bar" id="undoBar" role="status" hidden><span id="undoMsg"></span><button type="button" data-act="undo">Annuler</button></div>
 <dialog id="pwd">
   <form method="dialog" id="pwdForm">
     <h3>Mot de passe</h3>
@@ -563,7 +593,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=39"></script>
+<script src="nouveautes.js?v=40"></script>
 <script src="historique.js?v=3"></script>
 
 <script>
@@ -861,8 +891,9 @@ function cardHTML(m, opt){
           ${opt.hero&&!rp?`<span class="countdown">${countdown(m.date)}</span>`:""}
           ${!rp && me && PLAYERS.includes(me) && !past && !m.dispo[me]?'<span class="todo-me">À toi de répondre</span>':""}
           ${past&&!hasScore(m)&&canEdit()?'<span class="tag-score">Score à saisir</span>':""}
+          <span class="ic-grp">${!opt.hero && !past && !rp && !ff ? `<a class="icon-btn wa-ic" href="https://wa.me/?text=${encodeURIComponent(waText(m))}" target="_blank" rel="noopener" aria-label="Partager ce match sur WhatsApp" title="Partager ce match sur WhatsApp">${WA_ICON}</a>` : ""}
           ${rp||ff?"":`<button type="button" class="icon-btn" data-act="ics" data-id="${esc(m.id)}" aria-label="Ajouter ce match à mon calendrier" title="Ajouter ce match à mon calendrier (.ics)">📅</button>`}
-          ${canEdit()?`<button type="button" class="icon-btn" data-act="edit" data-id="${esc(m.id)}" aria-label="Modifier ce match" title="Modifier ce match">✏️</button>`:""}
+          ${canEdit()?`<button type="button" class="icon-btn" data-act="edit" data-id="${esc(m.id)}" aria-label="Modifier ce match" title="Modifier ce match">✏️</button>`:""}</span>
         </div>
         <div class="meta">${rp?`Initialement prévu le <s>${fmtLong.format(d)} · ${esc(m.heure)}</s>`:`${fmtLong.format(d)} · ${esc(m.heure)}`} · Piste ${esc(m.piste)}${m.notes?` · <span class="note${m.notesCouleur==="rouge"?" rouge":""}">${esc(m.notes)}</span>`:""}</div>
         ${m.skipAdverse ? `<div class="skip-adv">🥌 Skip adverse : <b>${esc(m.skipAdverse)}</b></div>` : ""}
@@ -988,7 +1019,7 @@ function render(){
 
   $("#addMatch").hidden = !canEdit();
   $("#hint").innerHTML = me
-    ? `Touche ta capsule <b>${esc(me)}</b> pour choisir ta réponse.`
+    ? `Touche ta capsule <b>${esc(me)}</b> pour choisir ta réponse.${PLAYERS.includes(me) && matchsARepondre().length>1 ? ` <button type="button" class="btn small" data-act="multi">✅ Répondre pour plusieurs matchs</button>` : ""}`
     : `Choisis ton nom dans <b>Je suis</b> pour donner tes disponibilités.`;
   if (isEditor() && !canEdit())
     $("#hint").innerHTML += ` <button type="button" class="btn small" data-act="unlock">🔒 Mot de passe pour modifier</button>`;
@@ -1341,6 +1372,8 @@ document.addEventListener("click", e=>{
     if (a==="loadLog"){ loadLog(act); return; }
     if (a==="phase"){ phaseFiltre = act.dataset.v; store.set("phaseFiltre", phaseFiltre); render(); return; }
     if (a==="vue"){ setVue(act.dataset.v); return; }
+    if (a==="multi"){ ouvrirMulti(); return; }
+    if (a==="undo"){ const f=undoFn; undoFn=null; $("#undoBar").hidden=true; clearTimeout(undoT); if (f) f(); return; }
     if (a==="voirMatch"){ const el=document.querySelector(`article [data-id="${CSS.escape(act.dataset.id)}"]`); if (el) el.closest("article").scrollIntoView({behavior:"smooth",block:"center"}); return; }
     if (a==="retry"){ const f=errRetry; cacherErreur(); if (f) f(); return; }
     if (a==="errClose"){ cacherErreur(); return; }
@@ -1389,14 +1422,49 @@ function openPicker(chip, id, p){
   const first = picker.querySelector(".cur") || picker.querySelector("button"); if (first) first.focus({preventScroll:true});
 }
 function closePicker(){ if (!picker.hidden){ picker.hidden = true; picker.innerHTML = ""; } }
-function setDispo(id, p, after){
+let dispoQueue = Promise.resolve();
+// Matchs à venir où « Je suis » peut répondre (v3.39)
+function matchsARepondre(){
+  const t0 = iso(today());
+  return state.matches.filter(m=>m.date>=t0 && !hasScore(m) && !m.replanifier && !forfait(m)).sort((a,b)=>a.date.localeCompare(b.date));
+}
+const LIB_REP = {"Oui":"Présent","Incertain":"Incertain","Non":"Absent","":"Pas de réponse"};
+function ouvrirMulti(){
+  const ms = matchsARepondre();
+  $("#multiList").innerHTML = ms.map(m=>`<label><input type="checkbox" value="${esc(m.id)}" data-mois="${m.date.slice(0,7)}" ${m.dispo[me]?"":"checked"}><span>${esc(fmtLong.format(parseDate(m.date)))} <small>· vs ${esc(m.adversaire)}</small></span><small>${esc(m.dispo[me]?LIB_REP[m.dispo[me]]:"—")}</small></label>`).join("");
+  majMultiOk(); const d=$("#multiDlg"); d.showModal ? d.showModal() : d.setAttribute("open","");
+}
+function majMultiOk(){ const n=$$("#multiList input:checked").length; $("#multiOk").textContent = n ? `Valider (${n} match${n>1?"s":""})` : "Valider"; $("#multiOk").disabled = !n; }
+$("#multiList").addEventListener("change", majMultiOk);
+$("#multiDlg .quick").addEventListener("click", e=>{
+  const q = e.target.dataset && e.target.dataset.q; if (!q) return;
+  const mois = iso(today()).slice(0,7);
+  $$("#multiList input").forEach(c=>{ const m=state.matches.find(x=>x.id===c.value);
+    c.checked = q==="tous" ? true : q==="aucun" ? false : q==="mois" ? c.dataset.mois===mois : !m.dispo[me]; });
+  majMultiOk();
+});
+$("#multiCancel").addEventListener("click", ()=>{ const d=$("#multiDlg"); d.close ? d.close() : d.removeAttribute("open"); });
+$("#multiForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const val = $("#multiForm").rep.value, ids = $$("#multiList input:checked").map(c=>c.value);
+  const d=$("#multiDlg"); d.close ? d.close() : d.removeAttribute("open");
+  const avant = ids.map(id=>{ const m=state.matches.find(x=>x.id===id); return [id, m.dispo[me]||""]; });
+  ids.forEach(id=>setDispo(id, me, val, {sansAnnuler:true}));
+  proposerAnnuler(`${LIB_REP[val]} pour ${ids.length} match${ids.length>1?"s":""}`, ()=>avant.forEach(([id,v])=>setDispo(id, me, v, {sansAnnuler:true})));
+});
+// Annuler sa dernière réponse (v3.39) : 6 secondes pour revenir en arrière
+let undoFn = null, undoT;
+function proposerAnnuler(msg, fn){ undoFn = fn; $("#undoMsg").textContent = msg; $("#undoBar").hidden = false; clearTimeout(undoT); undoT = setTimeout(()=>{ $("#undoBar").hidden = true; undoFn = null; }, 6000); }
+function setDispo(id, p, after, opt={}){
   const m = state.matches.find(x=>x.id===id); if (!m) return;
   const before = m.dispo[p]||"";
   if (after===before) return;
   m.dispo[p] = after; busy++; popKey = id+"|"+p; render(); popKey = "";
+  if (!opt.sansAnnuler) proposerAnnuler(`${LIB_REP[after]} · ${p} · vs ${m.adversaire}`, ()=>setDispo(id, p, before, {sansAnnuler:true}));
   const els = document.querySelectorAll(`button.chip[data-id="${CSS.escape(id)}"]`);
   els.forEach(el=>el.classList.add("saving"));
-  post({action:"setDispo", id, joueur:p, value:after})
+  dispoQueue = dispoQueue.catch(()=>{}).then(()=>post({action:"setDispo", id, joueur:p, value:after}));
+  dispoQueue
     .then(()=>{ saveCache(); document.querySelectorAll(`button.chip[data-id="${CSS.escape(id)}"]`).forEach(el=>el.classList.remove("saving")); })
     .catch(err=>{ m.dispo[p]=before; render(); erreur(err.message, ()=>setDispo(id, p, after)); })
     .finally(()=>{ busy--; });
