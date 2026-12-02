@@ -1,11 +1,15 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.40.1** (2 décembre 2026)
+Version actuelle : **3.40.2** (2 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.40.2 — 2 décembre 2026
+- Historique sur **grand écran** (900 px et plus) : pour chaque demi-saison, liste des matchs à gauche (titre « 🥌 Matchs ») et **bilan collé à droite** (titre « 🏁 Bilan », mêmes informations que la fiche, bouton « Partager le bilan ») ; les deux tableaux ont la même hauteur. Le bouton « 🏁 Bilan » est masqué sur grand écran.
+- Sur téléphone : inchangé (bouton « 🏁 Bilan » qui ouvre la fiche).
 
 ## 3.40.1 — 2 décembre 2026
 - Bilan de demi-saison : croix **✕** en haut à droite pour fermer la fiche, en plus du bouton « Fermer ».
