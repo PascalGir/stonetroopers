@@ -1,11 +1,15 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.39** (2 décembre 2026)
+Version actuelle : **3.39.1** (2 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.39.1 — 2 décembre 2026
+- Message WhatsApp du **prochain match** : ligne « 📣 *Prochain match* » en tête (pas sur les autres matchs à venir).
+- Lien des messages de match vers la nouvelle page relais `partage.html` : **petit aperçu** (vignette carrée `icon-180.png`, titre et « Disponibilités et résultats de l'équipe ») au lieu du grand bandeau. Le grand aperçu reste pour l'adresse du site elle-même.
 
 ## 3.39 — 2 décembre 2026 · Répondre plus vite
 - **Réponse pour plusieurs matchs** (EV-12) : bouton « ✅ Répondre pour plusieurs matchs » sous « Je suis » (dès 2 matchs à venir) ; liste des matchs à venir avec la réponse actuelle, matchs sans réponse cochés d'office, raccourcis Sans réponse / Ce mois-ci / Tous / Aucun, choix Présent / Incertain / Absent, « Valider (n matchs) ». Envois l'un après l'autre.

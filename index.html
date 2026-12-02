@@ -516,7 +516,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.39 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.39.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -593,7 +593,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=40"></script>
+<script src="nouveautes.js?v=41"></script>
 <script src="historique.js?v=3"></script>
 
 <script>
@@ -863,12 +863,13 @@ function waText(m){
     ...PLAYERS.filter(p=>m.dispo[p]==="Non" || vac(p)).map(p=>`❌ ${p}${vac(p)?" (congé)":""}`),
     ...rien.map(p=>`⏳ ${p}`)
   ];
-  const l = [`🥌 *StoneTroopers vs ${m.adversaire}*`,
+  const prochain = matchsARepondre()[0] === m;
+  const l = [...(prochain ? ["📣 *Prochain match*"] : []), `🥌 *StoneTroopers vs ${m.adversaire}*`,
              `📅 ${quand} · ${fmt} · ${m.heure} · Piste ${m.piste}`, ``, titre];
   if (manque>0 && rien.length) l.push(`⏳ Merci de répondre : ${rien.join(", ")}`);
   l.push(``, ...lignes);
   if (m.notes) l.push(``, `📝 ${m.notes}`);
-  l.push(``, `👉 ${location.origin + location.pathname}`);
+  l.push(``, `👉 ${new URL("partage.html", location.href).href}`);
   return l.join("\n");
 }
 const WA_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>';
