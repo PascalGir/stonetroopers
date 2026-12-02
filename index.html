@@ -182,6 +182,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .opp{font-size:17px;font-weight:650}
 .meta{color:var(--muted);font-size:13px}
 .skip-adv{font-size:13px;color:var(--muted);margin-top:3px}
+.prono{margin-top:12px;padding:9px 11px;border-radius:10px;background:var(--p-acc-bg);color:var(--ink);font-size:13px;line-height:1.5;border:1px dashed var(--p-acc-ink)}
+.prono .pt{font-weight:700;color:var(--p-acc-ink)}
+.prono .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:5px 0 4px;background:var(--surface-2)}
+.prono .bar i{display:block;height:100%}
+.prono small{color:var(--muted)}
 .skip-adv b{color:var(--ink);font-weight:650}
 .note{color:var(--ink);font-weight:600}
 .note.rouge{color:var(--house)}
@@ -552,7 +557,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.40.3 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
+  <footer id="foot">StoneTroopers · version 3.41 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -632,7 +637,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=45"></script>
+<script src="nouveautes.js?v=46"></script>
 <script src="historique.js?v=3"></script>
 
 <script>
@@ -739,6 +744,35 @@ function alerteEffectifHTML(){
     .map(m=>{ const st=status(m); if (st.yes>=4) return "";
       const manque = 4-st.yes, sans = PLAYERS.filter(p=>!m.dispo[p] && !onVacation(p,m.date));
       return `<div class="eff-warn" role="alert"><b>⚠️ Il manque ${manque} joueur${manque>1?"s":""}</b> pour ${fmtLong.format(parseDate(m.date))} contre ${esc(m.adversaire)} : ${st.yes} présent${st.yes>1?"s":""} sur 4.${sans.length?`<br><span>Pas encore répondu : ${sans.map(esc).join(", ")}</span>`:""}<br><button type="button" class="btn small" data-act="voirMatch" data-id="${esc(m.id)}">Voir le match</button></div>`; }).join("");
+}
+// Pronostic (administrateur) : basé sur les matchs passés contre cet adversaire (historique + saison en cours), lissé par notre bilan général
+function normAdv(a){ return String(a||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""); }
+function tousLesMatchsJoues(){
+  const h = (Array.isArray(window.STONETROOPERS_HISTORIQUE)?window.STONETROOPERS_HISTORIQUE:[]).flatMap(b=>b.matchs.filter(m=>!m.bye).map(m=>({date:m.date, adversaire:m.adversaire, nous:m.nous, eux:m.eux})));
+  const c = state.matches.filter(m=>hasScore(m) && !forfait(m)).map(m=>({date:m.date, adversaire:m.adversaire, nous:Number(m.scoreNous), eux:Number(m.scoreEux)}));
+  return h.concat(c);
+}
+function pronostic(m){
+  const tous = tousLesMatchsJoues(), cle = normAdv(m.adversaire);
+  const vs = tous.filter(x=>normAdv(x.adversaire)===cle).sort((a,b)=>b.date.localeCompare(a.date));
+  // Chaque match compte selon l'écart : nul = 0,5 ; défaite d'une pierre ≈ 0,45 ; écart de 10 ou plus = 0 ou 1
+  const val = x => Math.min(1, Math.max(0, .5 + (x.nous-x.eux)/20));
+  const pts = l => l.reduce((s,x)=>s+val(x),0);
+  const p0 = tous.length ? pts(tous)/tous.length : .3, k = 2;
+  const p = (pts(vs) + k*p0) / (vs.length + k);
+  const base = vs.length ? vs : tous, moy = f => base.length ? base.reduce((s,x)=>s+f(x),0)/base.length : 0;
+  const conf = vs.length>=4 ? "bonne" : vs.length>=2 ? "moyenne" : "faible";
+  return {p, vs, nous:Math.round(moy(x=>x.nous)), eux:Math.round(moy(x=>x.eux)), conf};
+}
+function saisonDe(d){ const y=+d.slice(0,4), mo=+d.slice(5,7), a = mo>=8 ? y : y-1; return `${String(a).slice(2)}-${String(a+1).slice(2)}`; }
+function pronosticHTML(m){
+  const r = pronostic(m), pc = Math.round(r.p*100), cote = (1/Math.max(r.p,.01)).toFixed(1).replace(".",",");
+  const det = r.vs.length
+    ? `${r.vs.length} match${r.vs.length>1?"s":""} contre eux : ${r.vs.map(x=>`${x.nous>x.eux?"V":x.nous<x.eux?"D":"N"} ${x.nous}–${x.eux} (${saisonDe(x.date)})`).join(" · ")}`
+    : "Jamais rencontrés : estimation d'après notre bilan général";
+  return `<div class="prono"><span class="pt">🔮 Pronostic</span> · <b>${pc} %</b> de chances de victoire <small>(cote ${cote})</small>
+    <div class="bar"><i style="width:${pc}%;background:var(--c-oui)"></i><i style="width:${100-pc}%;background:var(--c-non);opacity:.55"></i></div>
+    Score estimé <b>${r.nous}–${r.eux}</b> · confiance ${r.conf}<br><small>${esc(det)}</small></div>`;
 }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
@@ -945,6 +979,7 @@ function cardHTML(m, opt){
         <div class="players">${PLAYERS.map(p=>chipHTML(m,p,past)).join("")}${renforts(m).map(r=>`<div class="chip v-renfort" role="img" aria-label="${esc(r)} : renfort d'une autre équipe"><span class="av">${esc(r)} <small>· renfort</small><i class="ic" aria-hidden="true">✓</i></span></div>`).join("")}</div>`}
         ${played?scoreBlock(m)+(ff?"":compoBlock(m)):""}
         ${opt.hero && !rp && !ff ? `<div class="share"><a class="btn small wa" href="https://wa.me/?text=${encodeURIComponent(waText(m))}" target="_blank" rel="noopener">${WA_ICON}Partager sur WhatsApp</a></div>` : ""}
+        ${canEdit() && !past && !rp && !ff ? pronosticHTML(m) : ""}
       </div>
     </article>`;
 }

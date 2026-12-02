@@ -1,11 +1,16 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.40.3** (2 décembre 2026)
+Version actuelle : **3.41** (2 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.41 — 2 décembre 2026 · Pronostic
+- **Pronostic** (administrateur seulement, avec le mot de passe) en bas de chaque match à venir : % de chances de victoire avec cote et barre, score estimé, confiance (faible 0-1 match, moyenne 2-3, bonne 4+) et détail des matchs précédents contre l'adversaire.
+- Calcul : tous nos matchs connus contre l'adversaire (Historique + saison en cours, sans forfaits ni byes ; noms rapprochés malgré les accents et majuscules), chaque match pondéré par l'écart de pierres (0,5 + écart/20, borné entre 0 et 1), lissé par notre bilan général (poids 2) ; sans match contre l'adversaire, estimation d'après le bilan général.
+- Le pronostic n'apparaît pas dans les messages WhatsApp. Aucun changement du script Google.
 
 ## 3.40.3 — 2 décembre 2026
 - Bilan : la comparaison se fait désormais avec la **demi-saison précédente** (ex. 2025-26 · 2e partie comparée à 2025-26 · 1re partie ; une 1re partie comparée à la 2e partie de la saison d'avant), et non plus avec la même partie de la saison précédente.
