@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.40** (2 décembre 2026)
+Version actuelle : **3.40.1** (2 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.40.1 — 2 décembre 2026
+- Bilan de demi-saison : croix **✕** en haut à droite pour fermer la fiche, en plus du bouton « Fermer ».
 
 ## 3.40 — 2 décembre 2026 · Thème, bilan et chargement
 - **Choix clair / sombre** (EV-19) : sélecteur Auto · ☀️ Clair · 🌙 Sombre en bas de page, mémorisé sur l'appareil et appliqué dès l'ouverture.

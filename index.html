@@ -86,8 +86,10 @@ footer a{color:inherit}
 .theme-sw button{font:inherit;font-size:12px;font-weight:650;border:0;background:transparent;color:var(--muted);padding:4px 10px;border-radius:99px;cursor:pointer}
 .theme-sw button[aria-pressed="true"]{background:var(--surface);color:var(--accent);box-shadow:var(--shadow)}
 .h-head .bilan-btn{margin-left:auto;margin-right:8px}
-#bilanDlg .bl-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
-#bilanDlg h3{margin:0 0 10px}
+#bilanDlg .bl-card{position:relative;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+#bilanDlg h3{margin:0 0 10px;padding-right:34px}
+#bilanDlg .bl-x{position:absolute;top:8px;right:8px;width:32px;height:32px;border:0;border-radius:50%;background:var(--surface-2);color:var(--muted);font-size:17px;line-height:1;cursor:pointer}
+#bilanDlg .bl-x:hover{color:var(--ink)}
 #bilanDlg ul{list-style:none;margin:10px 0 0;padding:0;font-size:14px;line-height:1.5}
 #bilanDlg li{padding:5px 0;border-top:1px solid var(--line)}
 #bilanDlg li:first-child{border-top:0}
@@ -534,7 +536,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.40 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
+  <footer id="foot">StoneTroopers · version 3.40.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -614,7 +616,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=42"></script>
+<script src="nouveautes.js?v=43"></script>
 <script src="historique.js?v=3"></script>
 
 <script>
@@ -1031,13 +1033,13 @@ function ouvrirBilan(k){
   const h = HISTO.find(x=>hCle(x)===k); if (!h) return;
   const x = bilanDe(h);
   const pres = h.presences && Object.keys(h.presences).length ? `<li>👥 Présences : ${Object.entries(h.presences).map(([p,c])=>`${esc(p)} ${c}`).join(" · ")}</li>` : "";
-  $("#bilanBody").innerHTML = `<div class="bl-card"><h3 id="bilanTitle">🏁 Bilan ${esc(h.saison)} · ${esc(h.partie)}</h3>${tuilesHTML(x.n, x.b.v, x.b.n, x.b.d)}<ul>
+  $("#bilanBody").innerHTML = `<div class="bl-card"><button type="button" class="bl-x" id="bilanX" aria-label="Fermer le bilan" title="Fermer">✕</button><h3 id="bilanTitle">🏁 Bilan ${esc(h.saison)} · ${esc(h.partie)}</h3>${tuilesHTML(x.n, x.b.v, x.b.n, x.b.d)}<ul>
     ${x.best?`<li>🏆 Plus large victoire : <b>${x.best.nous}–${x.best.eux}</b> face à ${esc(x.best.adversaire)}</li>`:""}
     ${x.serie>1?`<li>🔥 Meilleure série : <b>${x.serie} victoires</b> de suite</li>`:""}
     <li>🥌 Pierres par match : <b>${x.pour}</b> pour, <b>${x.contre}</b> contre</li>
     <li>🤏 Matchs serrés (2 pierres ou moins) : <b>${x.serres}</b> sur ${x.nv}</li>${pres}</ul>${comparaisonHTML(h, x)}</div>
     <div class="actions"><button type="button" class="btn" id="bilanClose">Fermer</button><a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(waBilan(h,x))}" target="_blank" rel="noopener">${WA_ICON}Partager sur WhatsApp</a></div>`;
-  $("#bilanClose").onclick = ()=>{ const d=$("#bilanDlg"); d.close ? d.close() : d.removeAttribute("open"); };
+  $("#bilanClose").onclick = $("#bilanX").onclick = ()=>{ const d=$("#bilanDlg"); d.close ? d.close() : d.removeAttribute("open"); };
   const d=$("#bilanDlg"); d.showModal ? d.showModal() : d.setAttribute("open","");
 }
 function setVue(v){
