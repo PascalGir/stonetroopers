@@ -490,7 +490,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.36 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.37 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -547,7 +547,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=35"></script>
+<script src="nouveautes.js?v=36"></script>
 <script src="historique.js?v=3"></script>
 
 <script>
@@ -692,7 +692,7 @@ function scoreBlock(m){
   if (hasScore(m) && !editingScore.has(m.id)){
     const [cls,txt] = result(m);
     return `<div class="score"><span>Score :</span><span class="res ${cls}">${Number(m.scoreNous)} – ${Number(m.scoreEux)} · ${txt}</span>
-      ${canEdit()?`<button type="button" class="btn small" data-act="editScore" data-id="${esc(m.id)}">Modifier</button>`:""}</div>${cls==="win"?victoireBtn(m):""}`;
+      ${canEdit()?`<button type="button" class="btn small" data-act="editScore" data-id="${esc(m.id)}">Modifier</button>`:""}</div>${cls==="win"?victoireBtn(m):cls==="loss"?defaiteBtn(m):""}`;
   }
   // Saisie du score réservée aux éditeurs (config.js)
   if (!canEdit()) return "";
@@ -768,6 +768,21 @@ function waVictoire(m){
   l.push("", `👉 ${new URL("lien.html", location.href).href}`);  // page relais sans image d'aperçu : lien compact dans WhatsApp
   return l.join("\n");
 }
+// Message d'encouragement après une défaite (v3.37) : score, remerciement, prochain match
+function prochainApres(m){
+  const tIso = iso(today());
+  return [...state.matches].filter(x=>x!==m && !hasScore(x) && !x.replanifier && !forfait(x) && x.date>=tIso && x.date>m.date)
+    .sort((a,b)=>a.date.localeCompare(b.date))[0];
+}
+function waDefaite(m){
+  const p = prochainApres(m);
+  const l = [`🥌 ${Number(m.scoreNous)} – ${Number(m.scoreEux)} face à ${m.adversaire}`,
+    "Chaque end nous fait progresser : merci à tous pour ce match !",
+    p ? `Prochain match : ${fmtLong.format(parseDate(p.date))} contre ${p.adversaire}, on y croit !` : "On y croit pour le prochain match !"];
+  l.push("", `👉 ${new URL("lien.html", location.href).href}`);
+  return l.join("\n");
+}
+function defaiteBtn(m){ return `<div class="share"><a class="btn small wa" href="https://wa.me/?text=${encodeURIComponent(waDefaite(m))}" target="_blank" rel="noopener">${WA_ICON}Partager sur WhatsApp</a></div>`; }
 function victoireBtn(m){
   return `<div class="share"><a class="btn small wa" href="https://wa.me/?text=${encodeURIComponent(waVictoire(m))}" target="_blank" rel="noopener">${WA_ICON}Partager la victoire</a></div>`;
 }
