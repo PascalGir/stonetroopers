@@ -19,7 +19,7 @@ Page de l'équipe de curling : https://pascalgir.github.io/stonetroopers/
 | `CHANGELOG.md` | Historique des versions (version actuelle affichée en bas de la page) |
 | `icon-180.png` | Icône du site sur l'écran d'accueil du téléphone |
 | `apercu.png` | Image d'aperçu affichée quand le lien du site est partagé (WhatsApp, messageries) |
-| `historique.js` | Résultats des demi-saisons terminées (onglet Historique). À la clôture d'une demi-saison, ses matchs y sont ajoutés en tête |
+| `historique.js` | Résultats des demi-saisons terminées (onglet Historique). À la clôture d'une demi-saison, ses matchs y sont ajoutés en tête, avec `equipe` : les prénoms des joueurs de l'équipe, sans les renforts |
 | `lien.html` | Lien compact sans image d'aperçu, utilisé dans le message de victoire : renvoie vers le site |
 | `nouveautes.js` | Liste des nouveautés affichée par le lien « nouveautés » : version publique et générique de `CHANGELOG.md` (sans détails de sécurité ni noms de personnes), à compléter à chaque version |
 

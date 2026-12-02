@@ -1,7 +1,8 @@
 // Historique des demi-saisons terminées (source : SoftPeelR). La plus récente en premier.
-// À la fin d'une demi-saison, ses matchs sont ajoutés ici en tête de liste.
+// À la fin d'une demi-saison, ses matchs sont ajoutés ici en tête de liste,
+// avec « equipe » : les prénoms des joueurs de l'équipe (sans les renforts).
 window.STONETROOPERS_HISTORIQUE = [
-  { saison: "2025-26", partie: "2e partie", matchs: [
+  { saison: "2025-26", partie: "2e partie", equipe: ["Suettania", "Océane", "Adélie", "Pascal"], matchs: [
     {"date": "2026-01-06", "adversaire": "BYE", "nous": 6, "eux": 0, "piste": "C", "bye": true, "lien": "https://softpeelr.com/en/matches/106643"},
     {"date": "2026-01-08", "adversaire": "Sitting Curlers", "nous": 5, "eux": 2, "heure": "18:00", "piste": "A", "lien": "https://softpeelr.com/en/matches/106631"},
     {"date": "2026-01-13", "adversaire": "The Rolling Stones", "nous": 1, "eux": 9, "heure": "20:15", "piste": "C", "lien": "https://softpeelr.com/en/matches/106634"},
@@ -12,7 +13,7 @@ window.STONETROOPERS_HISTORIQUE = [
     {"date": "2026-03-05", "adversaire": "Pic-à-glace", "nous": 4, "eux": 9, "heure": "18:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/106667"},
     {"date": "2026-03-12", "adversaire": "Housekeepers", "nous": 2, "eux": 8, "heure": "20:15", "piste": "B", "lien": "https://softpeelr.com/en/matches/106673"}
   ]},
-  { saison: "2025-26", partie: "1re partie", matchs: [
+  { saison: "2025-26", partie: "1re partie", equipe: ["Suettania", "Océane", "Adélie", "Pascal"], matchs: [
     {"date": "2025-10-09", "adversaire": "BYE", "nous": 6, "eux": 0, "piste": "C", "bye": true, "lien": "https://softpeelr.com/en/matches/100463"},
     {"date": "2025-10-16", "adversaire": "Juniors Lausanne Olympique", "nous": 3, "eux": 6, "heure": "18:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/100467"},
     {"date": "2025-10-28", "adversaire": "Tamalou", "nous": 1, "eux": 12, "heure": "18:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/100470"},
@@ -23,7 +24,7 @@ window.STONETROOPERS_HISTORIQUE = [
     {"date": "2025-12-04", "adversaire": "Pierre ? Présent !", "nous": 2, "eux": 9, "heure": "20:30", "piste": "A", "lien": "https://softpeelr.com/en/matches/100489"},
     {"date": "2025-12-09", "adversaire": "Pic-à-glace", "nous": 4, "eux": 11, "heure": "20:30", "piste": "B", "lien": "https://softpeelr.com/en/matches/100500"}
   ]},
-  { saison: "2024-25", partie: "2e partie", matchs: [
+  { saison: "2024-25", partie: "2e partie", equipe: ["Suettania", "Océane", "Adélie", "Pascal"], matchs: [
     {"date": "2025-01-15", "adversaire": "In the House", "nous": 1, "eux": 10, "heure": "20:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/94370"},
     {"date": "2025-01-23", "adversaire": "Vini Toscani", "nous": 2, "eux": 13, "heure": "20:40", "piste": "C", "lien": "https://softpeelr.com/en/matches/94376"},
     {"date": "2025-01-30", "adversaire": "Juniors CCLO-Morges", "nous": 1, "eux": 15, "heure": "18:25", "piste": "B", "lien": "https://softpeelr.com/en/matches/94381"},
@@ -34,7 +35,7 @@ window.STONETROOPERS_HISTORIQUE = [
     {"date": "2025-03-04", "adversaire": "The Pandas", "nous": 3, "eux": 10, "heure": "18:25", "piste": "A", "lien": "https://softpeelr.com/en/matches/94397"},
     {"date": "2025-03-11", "adversaire": "As de Coeur'l", "nous": 3, "eux": 10, "heure": "20:40", "piste": "A", "lien": "https://softpeelr.com/en/matches/94403"}
   ]},
-  { saison: "2024-25", partie: "1re partie", matchs: [
+  { saison: "2024-25", partie: "1re partie", equipe: ["Suettania", "Océane", "Adélie", "Pascal", "Raphaël"], matchs: [
     {"date": "2024-10-02", "adversaire": "Igloo", "nous": 1, "eux": 11, "heure": "20:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/88729"},
     {"date": "2024-10-10", "adversaire": "Pilules", "nous": 7, "eux": 3, "heure": "20:40", "piste": "B", "lien": "https://softpeelr.com/en/matches/88734"},
     {"date": "2024-10-24", "adversaire": "MacMorges", "nous": 4, "eux": 8, "heure": "20:40", "piste": "A", "lien": "https://softpeelr.com/en/matches/88740"},
@@ -45,7 +46,7 @@ window.STONETROOPERS_HISTORIQUE = [
     {"date": "2024-11-26", "adversaire": "In the House", "nous": 7, "eux": 5, "heure": "20:40", "piste": "B", "lien": "https://softpeelr.com/en/matches/88762"},
     {"date": "2024-12-03", "adversaire": "Curlingstones", "nous": 5, "eux": 11, "heure": "20:40", "piste": "A", "lien": "https://softpeelr.com/en/matches/88766"}
   ]},
-  { saison: "2023-24", partie: "2e partie", matchs: [
+  { saison: "2023-24", partie: "2e partie", equipe: ["Suettania", "Océane", "Adélie", "Pascal", "Raphaël"], matchs: [
     {"date": "2024-01-10", "adversaire": "Pic-à-glace", "nous": 4, "eux": 10, "heure": "20:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/83919"},
     {"date": "2024-01-17", "adversaire": "Les Lussyfers", "nous": 2, "eux": 11, "heure": "20:00", "piste": "A", "lien": "https://softpeelr.com/en/matches/83924"},
     {"date": "2024-01-23", "adversaire": "Fun Curl", "nous": 3, "eux": 8, "heure": "20:40", "piste": "B", "lien": "https://softpeelr.com/en/matches/83926"},

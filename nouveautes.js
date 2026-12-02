@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.36",
+  "date": "2 décembre 2026",
+  "titre": "Nouveautés",
+  "items": [
+   "Historique : l'équipe de chaque demi-saison est indiquée."
+  ]
+ },
+ {
   "v": "3.35.1",
   "date": "1er décembre 2026",
   "titre": "Nouveautés",

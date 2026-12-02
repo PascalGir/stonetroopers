@@ -1,11 +1,15 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.35.1** (1er décembre 2026)
+Version actuelle : **3.36** (2 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.36 — 2 décembre 2026 · Équipe dans l'historique
+- Historique : ligne **« 👥 Équipe »** sous le titre de chaque demi-saison (champ `equipe` dans `historique.js`). 2023-24 (2e) et 2024-25 (1re) : Suettania, Océane, Adélie, Pascal, Raphaël ; 2024-25 (2e), 2025-26 (1re et 2e) : Suettania, Océane, Adélie, Pascal.
+- À la clôture d'une demi-saison : prénoms des joueurs de l'équipe seulement, **sans les renforts**.
 
 ## 3.35.1 — 1er décembre 2026
 - La ligne « 🥌 Skip adverse : … » est désormais **visible par tous** sur la carte du match (la saisie reste réservée à l'administrateur). Toujours sans numéro de téléphone, et absente du message WhatsApp.
