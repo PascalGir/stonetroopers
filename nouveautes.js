@@ -1,6 +1,15 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.38",
+  "date": "2 décembre 2026",
+  "titre": "Nouveautés",
+  "items": [
+   "Alerte en haut du planning quand il manque des joueurs pour un match de la semaine.",
+   "Si une réponse ne s'enregistre pas, le message reste affiché avec un bouton <b>Réessayer</b>."
+  ]
+ },
+ {
   "v": "3.37.1",
   "date": "2 décembre 2026",
   "titre": "Améliorations",

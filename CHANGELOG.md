@@ -1,11 +1,17 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.37.1** (2 décembre 2026)
+Version actuelle : **3.38** (2 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.38 — 2 décembre 2026 · Simplicité et effectif
+- **Alerte sous-effectif** (EV-10, visible par tous) : bandeau rouge en haut du planning pour chaque match des 7 prochains jours (non joué, non replanifié, sans forfait) avec 3 présents ou moins, renforts compris : « ⚠️ Il manque x joueur(s) pour … : y présents sur 4 », liste de ceux qui n'ont pas répondu (hors congés) et bouton « Voir le match ».
+- **Erreur d'enregistrement claire** (EV-11) : en cas d'échec (réponse, match, score, composition…), message rouge qui reste affiché en bas avec **Réessayer** et ✕ ; « pas de connexion avec le Google Sheet » au lieu du message technique.
+- **Fiche du match simplifiée** (EV-09, administrateur) : À replanifier, Renfort et Forfait regroupés dans un bloc repliable « Situation du match » avec résumé (normale, renfort : …, forfait adverse…), ouvert d'office s'il est renseigné ; Skip adverse et Phase côte à côte.
+- Aucun changement du script Google.
 
 ## 3.37.1 — 2 décembre 2026
 - Les boutons « Partager la victoire » et « Partager sur WhatsApp » (défaite) n'apparaissent plus que sur le **dernier match joué** (le plus récent avec un score ou un forfait).

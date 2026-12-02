@@ -200,6 +200,14 @@ button.chip:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .win{color:var(--ok)} .loss{color:var(--bad)} .draw{color:var(--muted)}
 
 /* Alerte administrateur : script Google pas à jour */
+.eff-warn{margin:0 0 14px;padding:12px 14px;border-radius:12px;background:var(--p-non-bg);color:var(--p-non-ink);border:1.5px solid var(--p-non-line);font-size:14px;line-height:1.5}
+.eff-warn span{font-size:13px;opacity:.9}.eff-warn .btn{margin-top:8px}
+.situ{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:4px 0 10px}
+.situ summary{cursor:pointer;font-weight:650;font-size:14px}
+.situ summary span{font-weight:500;color:var(--muted)}
+.situ[open] summary{margin-bottom:8px}
+.err-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;gap:10px;align-items:center;background:var(--p-non-bg);color:var(--p-non-ink);border:1.5px solid var(--p-non-line);border-radius:12px;padding:10px 12px;font-size:14px;box-shadow:var(--shadow);z-index:11}
+.err-bar p{margin:0;flex:1}.err-bar .x{background:none;border:0;font-size:18px;color:inherit;cursor:pointer}
 .srv-warn{margin:0 0 16px;padding:12px 14px;border-radius:10px;background:var(--p-inc-bg);color:var(--p-inc-ink);border:1.5px solid var(--p-inc-line);font-size:14px;line-height:1.45}
 .srv-warn b{display:block;margin-bottom:2px}
 /* ============ Améliorations graphiques ============ */
@@ -422,6 +430,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 
   <main id="main">
     <div class="srv-warn" id="srvWarn" role="alert" hidden></div>
+    <div id="effWarn"></div>
     <section id="secReplan" hidden><h2>À replanifier</h2><div id="replan"></div></section>
     <section id="secNext"><h2>Prochain match</h2><div id="next"></div></section>
     <section id="secTodo" hidden><h2>À compléter</h2><div id="todo"></div></section>
@@ -490,7 +499,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.37.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
+  <footer id="foot">StoneTroopers · version 3.38 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -515,13 +524,18 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
       <label>Notes<input type="text" name="notes" maxlength="120" placeholder="facultatif"></label>
       <label>Couleur<select name="notesCouleur"><option value="">Noir</option><option value="rouge">Rouge</option></select></label>
     </div>
-    <label class="check"><input type="checkbox" name="replanifier"> À replanifier (date à revoir)</label>
-    <label>Skip adverse (nom et prénom)<input type="text" name="skipAdverse" maxlength="60" list="skipList" autocomplete="off" placeholder="facultatif — visible par tous"></label>
+    <div class="grid2">
+      <label>Skip adverse<input type="text" name="skipAdverse" maxlength="60" list="skipList" autocomplete="off" placeholder="nom et prénom"></label>
+      <label>Phase<select name="phase"><option>1re partie</option><option>2e partie</option><option>Coupe</option></select></label>
+    </div>
     <datalist id="skipList"></datalist>
-    <label>Renfort (autre équipe)<input type="text" name="renfort" maxlength="60" list="renfortList" autocomplete="off" placeholder="ex. Daniel — si 2 : Daniel, Marc"></label>
-    <datalist id="renfortList"></datalist>
-    <label>Phase<select name="phase"><option>1re partie</option><option>2e partie</option><option>Coupe</option></select></label>
-    <label>Forfait<select name="forfait"><option value="">Aucun — match joué normalement</option><option value="eux">Forfait de l'adversaire → victoire</option><option value="nous">Forfait StoneTroopers → défaite</option></select></label>
+    <details class="situ" id="situ">
+      <summary>Situation du match <span id="situEtat">· normale</span></summary>
+      <label class="check"><input type="checkbox" name="replanifier"> À replanifier (date à revoir)</label>
+      <label>Renfort (autre équipe)<input type="text" name="renfort" maxlength="60" list="renfortList" autocomplete="off" placeholder="ex. Daniel — si 2 : Daniel, Marc"></label>
+      <datalist id="renfortList"></datalist>
+      <label>Forfait<select name="forfait"><option value="">Aucun — match joué normalement</option><option value="eux">Forfait de l'adversaire → victoire</option><option value="nous">Forfait StoneTroopers → défaite</option></select></label>
+    </details>
     <div class="actions">
       <button type="button" class="btn danger" id="delMatch">Supprimer</button>
       <span class="spacer"></span>
@@ -546,8 +560,9 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 </dialog>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=37"></script>
+<script src="nouveautes.js?v=38"></script>
 <script src="historique.js?v=3"></script>
 
 <script>
@@ -645,6 +660,15 @@ function status(m){
     else {cls="s-bad";label="⚠ Incomplet";}
   }
   return {cls,label,yes,pot,inc:pot-yes,nr};
+}
+// Alerte sous-effectif (v3.38) : match des 7 prochains jours avec 3 présents ou moins, visible par tous
+function alerteEffectifHTML(){
+  const t0 = iso(today()), t7 = iso(new Date(today().getTime()+7*864e5));
+  return state.matches.filter(m=>m.date>=t0 && m.date<=t7 && !hasScore(m) && !m.replanifier && !forfait(m))
+    .sort((a,b)=>a.date.localeCompare(b.date))
+    .map(m=>{ const st=status(m); if (st.yes>=4) return "";
+      const manque = 4-st.yes, sans = PLAYERS.filter(p=>!m.dispo[p] && !onVacation(p,m.date));
+      return `<div class="eff-warn" role="alert"><b>⚠️ Il manque ${manque} joueur${manque>1?"s":""}</b> pour ${fmtLong.format(parseDate(m.date))} contre ${esc(m.adversaire)} : ${st.yes} présent${st.yes>1?"s":""} sur 4.${sans.length?`<br><span>Pas encore répondu : ${sans.map(esc).join(", ")}</span>`:""}<br><button type="button" class="btn small" data-act="voirMatch" data-id="${esc(m.id)}">Voir le match</button></div>`; }).join("");
 }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
@@ -938,6 +962,7 @@ function render(){
   } else {
   // Matchs à replanifier : tout en haut, puis le prochain match, puis les matchs planifiés
   const replan = avenir.filter(m=>m.replanifier);
+  $("#effWarn").innerHTML = alerteEffectifHTML();
   $("#secReplan").hidden = !replan.length;
   $("#replan").innerHTML = replan.map(m=>cardHTML(m)).join("");
   $("#secNext").hidden = !nextM;
@@ -1003,6 +1028,10 @@ function renderTeam(){
 }
 
 let toastT;
+// Erreur d'enregistrement (v3.38) : message qui reste affiché, avec « Réessayer »
+let errRetry = null;
+function erreur(msg, retry){ errRetry = retry||null; const txt = /fetch|network|load failed|timeout/i.test(String(msg)) ? "pas de connexion avec le Google Sheet" : msg; $("#errMsg").innerHTML = "❌ <b>Pas enregistré</b> — "+esc(txt)+"<br><small>Vérifie ta connexion puis réessaie.</small>"; $("#errBar").hidden = false; }
+function cacherErreur(){ $("#errBar").hidden = true; errRetry = null; }
 function toast(msg){ const el=$("#toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),3000); }
 
 /* ---------- Échanges avec le Google Sheet ---------- */
@@ -1073,7 +1102,7 @@ async function run(btn, fn, okMsg){
   if (btn) btn.disabled = true;
   busy++;
   try{ await fn(); busy--; await refresh(true); if (okMsg) toast(okMsg); return true; }
-  catch(err){ busy--; toast("Pas enregistré : "+err.message); return false; }
+  catch(err){ busy--; erreur(err.message, ()=>run(btn, fn, okMsg)); return false; }
   finally{ if (btn) btn.disabled = false; }
 }
 // 11. Écriture instantanée : l'écran est mis à jour tout de suite, l'envoi se fait en arrière-plan.
@@ -1085,7 +1114,7 @@ function later(fn, okMsg){
   writeQueue = writeQueue
     .then(()=>fn())
     .then(()=>{ saveCache(); if (okMsg) toast(okMsg + " ✓"); },
-          err=>{ toast("Pas enregistré : "+err.message); refresh(true); })
+          err=>{ erreur(err.message, ()=>later(fn, okMsg)); refresh(true); })
     .finally(()=>{ busy=Math.max(0,busy-1); });
 }
 
@@ -1227,6 +1256,7 @@ function openMatch(m){
   mf.notes.value = m ? (m.notes||"") : "";
   mf.notesCouleur.value = m && m.notesCouleur==="rouge" ? "rouge" : "";
   mf.replanifier.checked = !!(m && m.replanifier);
+  setTimeout(majSituation, 0);
   mf.forfait.value = (m && forfait(m)) || "";
   mf.phase.value = m ? phase(m) : phaseCourante();
   mf.renfort.value = (m && m.renfort) || "";
@@ -1243,6 +1273,16 @@ function openMatch(m){
 function closeMatch(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
 $("#addMatch").addEventListener("click", ()=>openMatch(null));
 $("#cancelDlg").addEventListener("click", closeMatch);
+// Fiche simplifiée (v3.38) : Replanifier, Renfort et Forfait repliés dans « Situation du match »
+function majSituation(){
+  const t = [];
+  if (mf.replanifier.checked) t.push("à replanifier");
+  if (mf.forfait.value==="eux") t.push("forfait adverse"); else if (mf.forfait.value==="nous") t.push("forfait StoneTroopers");
+  const r = mf.renfort.value.trim(); if (r) t.push("renfort : "+r);
+  $("#situEtat").textContent = "· " + (t.length ? t.join(" · ") : "normale");
+  if (t.length) $("#situ").open = true;
+}
+["change","input"].forEach(ev=>["replanifier","renfort","forfait"].forEach(n=>mf[n].addEventListener(ev, majSituation)));
 // Skip adverse proposé d'office quand on tape un adversaire déjà rencontré
 mf.adversaire.addEventListener("change", ()=>{
   if (mf.skipAdverse.value.trim()) return;
@@ -1300,6 +1340,9 @@ document.addEventListener("click", e=>{
     if (a==="loadLog"){ loadLog(act); return; }
     if (a==="phase"){ phaseFiltre = act.dataset.v; store.set("phaseFiltre", phaseFiltre); render(); return; }
     if (a==="vue"){ setVue(act.dataset.v); return; }
+    if (a==="voirMatch"){ const el=document.querySelector(`article [data-id="${CSS.escape(act.dataset.id)}"]`); if (el) el.closest("article").scrollIntoView({behavior:"smooth",block:"center"}); return; }
+    if (a==="retry"){ const f=errRetry; cacherErreur(); if (f) f(); return; }
+    if (a==="errClose"){ cacherErreur(); return; }
     if (a==="hfiltre"){ histoFiltre = act.dataset.v; renderHisto(); return; }
     if (a==="toggleRes"){ const id=act.dataset.id; openRes.has(id)?openRes.delete(id):openRes.add(id); render(); return; }
     if (a==="ics"){ const m = state.matches.find(x=>x.id===act.dataset.id); if (m) icsDownload([m], "StoneTroopers-"+m.date+"-"+fileSafe(m.adversaire)+".ics"); return; }
@@ -1354,7 +1397,7 @@ function setDispo(id, p, after){
   els.forEach(el=>el.classList.add("saving"));
   post({action:"setDispo", id, joueur:p, value:after})
     .then(()=>{ saveCache(); document.querySelectorAll(`button.chip[data-id="${CSS.escape(id)}"]`).forEach(el=>el.classList.remove("saving")); })
-    .catch(err=>{ m.dispo[p]=before; render(); toast("Pas enregistré : "+err.message); })
+    .catch(err=>{ m.dispo[p]=before; render(); erreur(err.message, ()=>setDispo(id, p, after)); })
     .finally(()=>{ busy--; });
 }
 
