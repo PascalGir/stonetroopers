@@ -552,7 +552,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.40.2 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
+  <footer id="foot">StoneTroopers · version 3.40.3 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -632,7 +632,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=44"></script>
+<script src="nouveautes.js?v=45"></script>
 <script src="historique.js?v=3"></script>
 
 <script>
@@ -1027,11 +1027,11 @@ function waBilan(h, x){
   l.push("", "Merci à tous pour cette demi-saison ! 💪", "", `👉 ${new URL("partage.html", location.href).href}`);
   return l.join("\n");
 }
-// Comparaison avec la même partie de la saison précédente (pastilles de tendance)
+// Comparaison avec la demi-saison précédente (pastilles de tendance) — HISTO est trié de la plus récente à la plus ancienne
 function saisonAvant(s){ const a=parseInt(String(s).slice(0,4),10); return isNaN(a)?"":`${a-1}-${String(a).slice(2)}`; }
 function comparaisonHTML(h, x){
-  const avant = saisonAvant(h.saison), hp = HISTO.find(y=>y.saison===avant && y.partie===h.partie);
-  if (!hp) return `<div class="cmp"><h4>📈 Par rapport à ${esc(avant)} · ${esc(h.partie)}</h4><p>Pas de demi-saison comparable dans l'historique.</p></div>`;
+  const hp = HISTO[HISTO.indexOf(h)+1];
+  if (!hp) return `<div class="cmp"><h4>📈 Par rapport à la demi-saison précédente</h4><p>Pas de demi-saison précédente dans l'historique.</p></div>`;
   const y = bilanDe(hp), num = v=>Number(String(v).replace(",","."));
   const fx = v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1).replace(".",",");
   const ligne = (lbl, val, d, mieux, txt) => { const c = d===0 ? "eq" : (mieux ? "up" : "down"); const fl = d===0 ? "=" : (d>0?"▲":"▼");
