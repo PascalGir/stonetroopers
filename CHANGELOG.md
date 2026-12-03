@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.41.2** (3 décembre 2026)
+Version actuelle : **3.41.3** (3 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.41.3 — 3 décembre 2026
+- Bloc **🔮 Analyse** (administrateur) : la partie début / fin de partie est remplacée par la **moyenne de pierres par match** (nous – eux), contre l'adversaire et sur tous nos matchs. Chances estimées et confiance inchangées. `ends.js` est conservé mais n'est plus utilisé par la page.
 
 ## 3.41.2 — 3 décembre 2026 · Objectif du prochain match
 - Ligne **🎯 Objectif** sous le face-à-face du **prochain match** (carte et message WhatsApp), visible par tous ; premier cas qui correspond : jamais rencontrés « Nouvelle équipe, nouveau défi : on donne tout ! » · dernier match gagné « On a gagné la dernière fois (score) : on remet ça ! » · dernier match nul « Après le nul (score), on vise la victoire contre … ! » · dernier match perdu mais déjà battus « On vise la revanche contre … (dernière victoire : score en mois) ! » · jamais gagné et toutes les défaites de plus de 4 pierres « Objectif : faire mieux que N pierres (meilleur score contre eux) » · sinon « On vise une première victoire contre … : elle est à notre portée ! ».

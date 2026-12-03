@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.41.3",
+  "date": "3 décembre 2026",
+  "titre": "Améliorations",
+  "items": [
+   "Informations de l'administrateur simplifiées."
+  ]
+ },
+ {
   "v": "3.41.2",
   "date": "3 décembre 2026",
   "titre": "Nouveautés",

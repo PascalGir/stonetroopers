@@ -191,6 +191,8 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .prono .dft{font-weight:650;margin-bottom:3px}
 .prono .dfg{display:grid;grid-template-columns:auto auto auto auto;gap:2px 10px;justify-content:start;font-variant-numeric:tabular-nums}
 .prono .dfg span{color:var(--muted)}
+.prono .dfg2{display:flex;justify-content:space-between;gap:10px;padding:2px 0;font-variant-numeric:tabular-nums}
+.prono .dfg2 span{color:var(--muted)}
 .h2h{font-size:13px;color:var(--muted);margin-top:3px}
 .h2h b{color:var(--ink);font-weight:650}
 .objectif{margin-top:6px;display:inline-block;padding:4px 10px;border-radius:99px;background:var(--p-acc-bg);color:var(--p-acc-ink);font-size:13px;font-weight:650}
@@ -564,7 +566,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.41.2 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
+  <footer id="foot">StoneTroopers · version 3.41.3 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -644,7 +646,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=48"></script>
+<script src="nouveautes.js?v=49"></script>
 <script src="historique.js?v=3"></script>
 <script src="ends.js?v=1"></script>
 
@@ -811,22 +813,16 @@ function debutFin(l){
   return z;
 }
 function pronosticHTML(m){
-  const r = pronostic(m), pc = Math.round(r.p*100);
+  const r = pronostic(m), pc = Math.round(r.p*100), tous = tousLesMatchsJoues();
   const f1 = v => v.toFixed(1).replace(".",",");
-  const ligne = (z, titre) => {
-    if (!z.n) return "";
-    const d = z.de ? (z.dp-z.dc)/z.de : 0, f = z.fe ? (z.fp-z.fc)/z.fe : 0, diff = f-d;
-    const verdict = diff>.25 ? "on joue mieux <b>en fin de partie</b>" : diff<-.25 ? "on joue mieux <b>en début de partie</b>" : "on est <b>assez régulier</b>";
-    return `<div class="df"><div class="dft">${titre} <small>(moyenne par match, nous–eux)</small></div>
-      <div class="dfg"><span>Ends 1 à 4</span><b>${f1(z.dp/z.n)} – ${f1(z.dc/z.n)}</b><span>Ends 5 et +</span><b>${f1(z.fp/z.n)} – ${f1(z.fc/z.n)}</b></div>
-      <div>→ ${verdict}</div></div>`;
-  };
-  const z1 = debutFin(r.vs), z0 = debutFin(tousLesMatchsJoues());
+  const moy = l => ({p: l.reduce((s,x)=>s+x.nous,0)/l.length, c: l.reduce((s,x)=>s+x.eux,0)/l.length});
+  const ligne = (titre, l) => { const z = moy(l); return `<div class="dfg2"><span>${titre}</span><b>${f1(z.p)} – ${f1(z.c)}</b></div>`; };
   return `<div class="prono"><span class="pt">🔮 Analyse</span> <small>(visible seulement par toi)</small>
     <div>Chances estimées de victoire : <b>${pc} %</b></div>
     <div class="bar"><i style="width:${pc}%;background:var(--c-oui)"></i><i style="width:${100-pc}%;background:var(--c-non);opacity:.55"></i></div>
-    ${z1.n ? ligne(z1, `⏱️ Contre ${esc(m.adversaire)}`) : `<div class="df">⏱️ Jamais rencontrés : pas de détail par end contre eux.</div>`}
-    ${ligne(z0, "⏱️ Tous nos matchs")}
+    <div class="df"><div class="dft">🥌 Pierres par match <small>(moyenne, nous – eux)</small></div>
+      ${r.vs.length ? ligne(`Contre ${esc(m.adversaire)}`, r.vs) : `<div class="dfg2"><span>Contre ${esc(m.adversaire)}</span><b>jamais rencontrés</b></div>`}
+      ${ligne("Tous nos matchs", tous)}</div>
     <small>Confiance ${r.conf} · ${r.vs.length} match${r.vs.length>1?"s":""} contre eux</small></div>`;
 }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
