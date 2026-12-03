@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.41.1** (3 décembre 2026)
+Version actuelle : **3.41.2** (3 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.41.2 — 3 décembre 2026 · Objectif du prochain match
+- Ligne **🎯 Objectif** sous le face-à-face du **prochain match** (carte et message WhatsApp), visible par tous ; premier cas qui correspond : jamais rencontrés « Nouvelle équipe, nouveau défi : on donne tout ! » · dernier match gagné « On a gagné la dernière fois (score) : on remet ça ! » · dernier match nul « Après le nul (score), on vise la victoire contre … ! » · dernier match perdu mais déjà battus « On vise la revanche contre … (dernière victoire : score en mois) ! » · jamais gagné et toutes les défaites de plus de 4 pierres « Objectif : faire mieux que N pierres (meilleur score contre eux) » · sinon « On vise une première victoire contre … : elle est à notre portée ! ».
 
 ## 3.41.1 — 3 décembre 2026 · Face-à-face et début / fin de partie
 - **Face-à-face** (visible par tous) sur chaque match à venir, sous le skip adverse : « 📊 Face-à-face : 2 matchs · 0 V · 2 D — 5–6 (févr. 25), 6–8 (nov. 24) », ou « Première rencontre » ; ligne « 📊 Face-à-face : 2 défaites, 5–6 et 6–8 » dans le message WhatsApp du match.

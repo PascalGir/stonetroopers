@@ -193,6 +193,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .prono .dfg span{color:var(--muted)}
 .h2h{font-size:13px;color:var(--muted);margin-top:3px}
 .h2h b{color:var(--ink);font-weight:650}
+.objectif{margin-top:6px;display:inline-block;padding:4px 10px;border-radius:99px;background:var(--p-acc-bg);color:var(--p-acc-ink);font-size:13px;font-weight:650}
 .skip-adv b{color:var(--ink);font-weight:650}
 .note{color:var(--ink);font-weight:600}
 .note.rouge{color:var(--house)}
@@ -563,7 +564,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.41.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
+  <footer id="foot">StoneTroopers · version 3.41.2 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -643,7 +644,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=47"></script>
+<script src="nouveautes.js?v=48"></script>
 <script src="historique.js?v=3"></script>
 <script src="ends.js?v=1"></script>
 
@@ -776,6 +777,18 @@ function faceAFaceTexte(m){
   const res = parts.length>1 ? parts.slice(0,-1).join(", ")+" et "+parts.at(-1) : parts[0];
   const sc = vs.map(x=>`${x.nous}–${x.eux}`); const scores = sc.length>1 ? sc.slice(0,-1).join(", ")+" et "+sc.at(-1) : sc[0];
   return `📊 Face-à-face : ${res}, ${scores}`;
+}
+// Objectif du prochain match (v3.41.2), d'après le face-à-face : premier cas qui correspond
+function objectifTexte(m){
+  const vs = faceAFace(m), adv = m.adversaire;
+  if (!vs.length) return "🎯 Nouvelle équipe, nouveau défi : on donne tout !";
+  const d = vs[0], sc = x => `${x.nous}–${x.eux}`;
+  if (d.nous > d.eux) return `🎯 On a gagné la dernière fois (${sc(d)}) : on remet ça !`;
+  if (d.nous === d.eux) return `🎯 Après le nul (${sc(d)}), on vise la victoire contre ${adv} !`;
+  const v = vs.find(x=>x.nous > x.eux);
+  if (v) return `🎯 On vise la revanche contre ${adv} (dernière victoire : ${sc(v)} en ${fmtMoisAn.format(parseDate(v.date))}) !`;
+  if (vs.every(x=>x.eux - x.nous > 4)) return `🎯 Objectif : faire mieux que ${Math.max(...vs.map(x=>x.nous))} pierre${Math.max(...vs.map(x=>x.nous))>1?"s":""} (meilleur score contre eux)`;
+  return `🎯 On vise une première victoire contre ${adv} : elle est à notre portée !`;
 }
 function pronostic(m){
   const tous = tousLesMatchsJoues(), cle = normAdv(m.adversaire);
@@ -980,7 +993,7 @@ function waText(m){
   ];
   const prochain = matchsARepondre()[0] === m;
   const l = [...(prochain ? ["📣 *Prochain match*"] : []), `🥌 *StoneTroopers vs ${m.adversaire}*`,
-             `📅 ${quand} · ${fmt} · ${m.heure} · Piste ${m.piste}`, faceAFaceTexte(m), ``, titre];
+             `📅 ${quand} · ${fmt} · ${m.heure} · Piste ${m.piste}`, faceAFaceTexte(m), ...(prochain ? [objectifTexte(m)] : []), ``, titre];
   if (manque>0 && rien.length) l.push(`⏳ Merci de répondre : ${rien.join(", ")}`);
   l.push(``, ...lignes);
   if (m.notes) l.push(``, `📝 ${m.notes}`);
@@ -1014,6 +1027,7 @@ function cardHTML(m, opt){
         <div class="meta">${rp?`Initialement prévu le <s>${fmtLong.format(d)} · ${esc(m.heure)}</s>`:`${fmtLong.format(d)} · ${esc(m.heure)}`} · Piste ${esc(m.piste)}${m.notes?` · <span class="note${m.notesCouleur==="rouge"?" rouge":""}">${esc(m.notes)}</span>`:""}</div>
         ${m.skipAdverse ? `<div class="skip-adv">🥌 Skip adverse : <b>${esc(m.skipAdverse)}</b></div>` : ""}
         ${!past && !rp && !ff ? `<div class="h2h">${faceAFaceHTML(m)}</div>` : ""}
+        ${!past && !rp && !ff && matchsARepondre()[0] === m ? `<div class="objectif">${esc(objectifTexte(m))}</div>` : ""}
         ${ff?"":`<div class="statusline">
           <span class="badge">${st.label}</span>
           ${!past?gaugeHTML(m):""}
