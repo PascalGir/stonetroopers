@@ -187,6 +187,12 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .prono .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:5px 0 4px;background:var(--surface-2)}
 .prono .bar i{display:block;height:100%}
 .prono small{color:var(--muted)}
+.prono .df{margin:8px 0 6px;padding-top:7px;border-top:1px solid var(--line)}
+.prono .dft{font-weight:650;margin-bottom:3px}
+.prono .dfg{display:grid;grid-template-columns:auto auto auto auto;gap:2px 10px;justify-content:start;font-variant-numeric:tabular-nums}
+.prono .dfg span{color:var(--muted)}
+.h2h{font-size:13px;color:var(--muted);margin-top:3px}
+.h2h b{color:var(--ink);font-weight:650}
 .skip-adv b{color:var(--ink);font-weight:650}
 .note{color:var(--ink);font-weight:600}
 .note.rouge{color:var(--house)}
@@ -557,7 +563,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.41 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
+  <footer id="foot">StoneTroopers · version 3.41.1 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -637,8 +643,9 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=46"></script>
+<script src="nouveautes.js?v=47"></script>
 <script src="historique.js?v=3"></script>
+<script src="ends.js?v=1"></script>
 
 <script>
 (function(){
@@ -748,9 +755,27 @@ function alerteEffectifHTML(){
 // Pronostic (administrateur) : basé sur les matchs passés contre cet adversaire (historique + saison en cours), lissé par notre bilan général
 function normAdv(a){ return String(a||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,""); }
 function tousLesMatchsJoues(){
-  const h = (Array.isArray(window.STONETROOPERS_HISTORIQUE)?window.STONETROOPERS_HISTORIQUE:[]).flatMap(b=>b.matchs.filter(m=>!m.bye).map(m=>({date:m.date, adversaire:m.adversaire, nous:m.nous, eux:m.eux})));
-  const c = state.matches.filter(m=>hasScore(m) && !forfait(m)).map(m=>({date:m.date, adversaire:m.adversaire, nous:Number(m.scoreNous), eux:Number(m.scoreEux)}));
+  const E = window.STONETROOPERS_ENDS || {};
+  const h = (Array.isArray(window.STONETROOPERS_HISTORIQUE)?window.STONETROOPERS_HISTORIQUE:[]).flatMap(b=>b.matchs.filter(m=>!m.bye).map(m=>({date:m.date, adversaire:m.adversaire, nous:m.nous, eux:m.eux, ends:E[m.date]})));
+  const c = state.matches.filter(m=>hasScore(m) && !forfait(m)).map(m=>({date:m.date, adversaire:m.adversaire, nous:Number(m.scoreNous), eux:Number(m.scoreEux), ends:E[m.date]}));
   return h.concat(c);
+}
+// Face-à-face (v3.42) : nos matchs passés contre cet adversaire, du plus récent au plus ancien
+const fmtMoisAn = new Intl.DateTimeFormat("fr-CH",{month:"short",year:"2-digit"});
+function faceAFace(m){ const cle = normAdv(m.adversaire); return tousLesMatchsJoues().filter(x=>normAdv(x.adversaire)===cle).sort((a,b)=>b.date.localeCompare(a.date)); }
+function bilanFF(vs){ const v=vs.filter(x=>x.nous>x.eux).length, n=vs.filter(x=>x.nous===x.eux).length; return {v, n, d:vs.length-v-n}; }
+function faceAFaceHTML(m){
+  const vs = faceAFace(m); if (!vs.length) return "📊 <b>Première rencontre</b>";
+  const b = bilanFF(vs);
+  return `📊 Face-à-face : <b>${vs.length} match${vs.length>1?"s":""} · ${b.v} V${b.n?` · ${b.n} N`:""} · ${b.d} D</b> — ${vs.map(x=>`${x.nous}–${x.eux} (${fmtMoisAn.format(parseDate(x.date))})`).join(", ")}`;
+}
+function faceAFaceTexte(m){
+  const vs = faceAFace(m); if (!vs.length) return "📊 Première rencontre";
+  const b = bilanFF(vs), pl=(k,mot)=>`${k} ${mot}${k>1?"s":""}`;
+  const parts = [b.v?pl(b.v,"victoire"):"", b.n?pl(b.n,"nul"):"", b.d?pl(b.d,"défaite"):""].filter(Boolean);
+  const res = parts.length>1 ? parts.slice(0,-1).join(", ")+" et "+parts.at(-1) : parts[0];
+  const sc = vs.map(x=>`${x.nous}–${x.eux}`); const scores = sc.length>1 ? sc.slice(0,-1).join(", ")+" et "+sc.at(-1) : sc[0];
+  return `📊 Face-à-face : ${res}, ${scores}`;
 }
 function pronostic(m){
   const tous = tousLesMatchsJoues(), cle = normAdv(m.adversaire);
@@ -765,14 +790,31 @@ function pronostic(m){
   return {p, vs, nous:Math.round(moy(x=>x.nous)), eux:Math.round(moy(x=>x.eux)), conf};
 }
 function saisonDe(d){ const y=+d.slice(0,4), mo=+d.slice(5,7), a = mo>=8 ? y : y-1; return `${String(a).slice(2)}-${String(a+1).slice(2)}`; }
+// Début (ends 1 à 4) / fin de partie (ends 5 et suivants), d'après les scores end par end
+function debutFin(l){
+  const avec = l.filter(x=>Array.isArray(x.ends) && x.ends.length);
+  const z = {n:avec.length, dp:0, dc:0, de:0, fp:0, fc:0, fe:0};
+  avec.forEach(x=>x.ends.forEach((e,i)=>{ if(i<4){z.dp+=e[0];z.dc+=e[1];z.de++;} else {z.fp+=e[0];z.fc+=e[1];z.fe++;} }));
+  return z;
+}
 function pronosticHTML(m){
-  const r = pronostic(m), pc = Math.round(r.p*100), cote = (1/Math.max(r.p,.01)).toFixed(1).replace(".",",");
-  const det = r.vs.length
-    ? `${r.vs.length} match${r.vs.length>1?"s":""} contre eux : ${r.vs.map(x=>`${x.nous>x.eux?"V":x.nous<x.eux?"D":"N"} ${x.nous}–${x.eux} (${saisonDe(x.date)})`).join(" · ")}`
-    : "Jamais rencontrés : estimation d'après notre bilan général";
-  return `<div class="prono"><span class="pt">🔮 Pronostic</span> · <b>${pc} %</b> de chances de victoire <small>(cote ${cote})</small>
+  const r = pronostic(m), pc = Math.round(r.p*100);
+  const f1 = v => v.toFixed(1).replace(".",",");
+  const ligne = (z, titre) => {
+    if (!z.n) return "";
+    const d = z.de ? (z.dp-z.dc)/z.de : 0, f = z.fe ? (z.fp-z.fc)/z.fe : 0, diff = f-d;
+    const verdict = diff>.25 ? "on joue mieux <b>en fin de partie</b>" : diff<-.25 ? "on joue mieux <b>en début de partie</b>" : "on est <b>assez régulier</b>";
+    return `<div class="df"><div class="dft">${titre} <small>(moyenne par match, nous–eux)</small></div>
+      <div class="dfg"><span>Ends 1 à 4</span><b>${f1(z.dp/z.n)} – ${f1(z.dc/z.n)}</b><span>Ends 5 et +</span><b>${f1(z.fp/z.n)} – ${f1(z.fc/z.n)}</b></div>
+      <div>→ ${verdict}</div></div>`;
+  };
+  const z1 = debutFin(r.vs), z0 = debutFin(tousLesMatchsJoues());
+  return `<div class="prono"><span class="pt">🔮 Analyse</span> <small>(visible seulement par toi)</small>
+    <div>Chances estimées de victoire : <b>${pc} %</b></div>
     <div class="bar"><i style="width:${pc}%;background:var(--c-oui)"></i><i style="width:${100-pc}%;background:var(--c-non);opacity:.55"></i></div>
-    Score estimé <b>${r.nous}–${r.eux}</b> · confiance ${r.conf}<br><small>${esc(det)}</small></div>`;
+    ${z1.n ? ligne(z1, `⏱️ Contre ${esc(m.adversaire)}`) : `<div class="df">⏱️ Jamais rencontrés : pas de détail par end contre eux.</div>`}
+    ${ligne(z0, "⏱️ Tous nos matchs")}
+    <small>Confiance ${r.conf} · ${r.vs.length} match${r.vs.length>1?"s":""} contre eux</small></div>`;
 }
 function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 
@@ -938,7 +980,7 @@ function waText(m){
   ];
   const prochain = matchsARepondre()[0] === m;
   const l = [...(prochain ? ["📣 *Prochain match*"] : []), `🥌 *StoneTroopers vs ${m.adversaire}*`,
-             `📅 ${quand} · ${fmt} · ${m.heure} · Piste ${m.piste}`, ``, titre];
+             `📅 ${quand} · ${fmt} · ${m.heure} · Piste ${m.piste}`, faceAFaceTexte(m), ``, titre];
   if (manque>0 && rien.length) l.push(`⏳ Merci de répondre : ${rien.join(", ")}`);
   l.push(``, ...lignes);
   if (m.notes) l.push(``, `📝 ${m.notes}`);
@@ -971,6 +1013,7 @@ function cardHTML(m, opt){
         </div>
         <div class="meta">${rp?`Initialement prévu le <s>${fmtLong.format(d)} · ${esc(m.heure)}</s>`:`${fmtLong.format(d)} · ${esc(m.heure)}`} · Piste ${esc(m.piste)}${m.notes?` · <span class="note${m.notesCouleur==="rouge"?" rouge":""}">${esc(m.notes)}</span>`:""}</div>
         ${m.skipAdverse ? `<div class="skip-adv">🥌 Skip adverse : <b>${esc(m.skipAdverse)}</b></div>` : ""}
+        ${!past && !rp && !ff ? `<div class="h2h">${faceAFaceHTML(m)}</div>` : ""}
         ${ff?"":`<div class="statusline">
           <span class="badge">${st.label}</span>
           ${!past?gaugeHTML(m):""}

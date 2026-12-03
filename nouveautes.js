@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.41.1",
+  "date": "3 décembre 2026",
+  "titre": "Nouveautés",
+  "items": [
+   "<b>Face-à-face</b> sur chaque match à venir et dans le message WhatsApp : nos résultats passés contre cette équipe."
+  ]
+ },
+ {
   "v": "3.41",
   "date": "2 décembre 2026",
   "titre": "Nouveautés",

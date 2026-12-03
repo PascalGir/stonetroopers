@@ -1,11 +1,16 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.41** (2 décembre 2026)
+Version actuelle : **3.41.1** (3 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.41.1 — 3 décembre 2026 · Face-à-face et début / fin de partie
+- **Face-à-face** (visible par tous) sur chaque match à venir, sous le skip adverse : « 📊 Face-à-face : 2 matchs · 0 V · 2 D — 5–6 (févr. 25), 6–8 (nov. 24) », ou « Première rencontre » ; ligne « 📊 Face-à-face : 2 défaites, 5–6 et 6–8 » dans le message WhatsApp du match.
+- Bloc **🔮 Analyse** (administrateur) : chances estimées de victoire (le score estimé et la cote sont retirés) et **début / fin de partie** : pierres marquées et encaissées en moyenne par match dans les ends 1 à 4 et 5 et suivants, contre l'adversaire et sur tous nos matchs, avec une phrase (« on joue mieux en fin de partie », « en début de partie » ou « assez régulier »).
+- Nouveau fichier `ends.js` : scores end par end de nos 52 matchs (source SoftPeelR, totaux vérifiés), classés par date. À compléter après chaque match.
 
 ## 3.41 — 2 décembre 2026 · Pronostic
 - **Pronostic** (administrateur seulement, avec le mot de passe) en bas de chaque match à venir : % de chances de victoire avec cote et barre, score estimé, confiance (faible 0-1 match, moyenne 2-3, bonne 4+) et détail des matchs précédents contre l'adversaire.
