@@ -457,6 +457,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 .h-row{display:grid;grid-template-columns:70px 1fr auto auto 14px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
 .h-row:first-child{border-top:0}
 .h-row:hover{background:var(--surface-2)}
+.h-row.nolink:hover{background:none}
 .h-row .rd{font-size:12.5px;color:var(--muted)}
 .h-row .ro{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h-row .ro small{font-weight:500;color:var(--muted)}
@@ -570,7 +571,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.41.4 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
+  <footer id="foot">StoneTroopers · version 3.41.5 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -650,8 +651,8 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=50"></script>
-<script src="historique.js?v=4"></script>
+<script src="nouveautes.js?v=51"></script>
+<script src="historique.js?v=5"></script>
 <script src="ends.js?v=1"></script>
 
 <script>
@@ -1096,6 +1097,12 @@ function hRecHTML(b){ return `<span class="w">${b.v} V</span> · ${b.n} N · <sp
 function hCle(h){ return h.saison+"|"+h.partie; }
 function hRow(m){
   const [c,l]=hRes(m), d=parseDate(m.date);
+  // Sans lien SoftPeelR (feuille de match pas encore publiée) : ligne simple, sans flèche
+  if (!m.lien) return `<div class="h-row nolink${m.bye?" bye":""}">
+    <span class="rd">${fmtHisto.format(d)}</span>
+    <span class="ro">${m.bye?"Bye <small>· victoire attribuée</small>":"vs "+esc(m.adversaire)}</span>
+    <span class="rs ${c}">${m.nous} – ${m.eux}</span>
+    <span class="rb ${c}">${l}</span><span class="ext" aria-hidden="true"></span></div>`;
   return `<a class="h-row${m.bye?" bye":""}" href="${esc(m.lien)}" target="_blank" rel="noopener" title="Voir la feuille de match sur SoftPeelR">
     <span class="rd">${fmtHisto.format(d)}</span>
     <span class="ro">${m.bye?"Bye <small>· victoire attribuée</small>":"vs "+esc(m.adversaire)}</span>

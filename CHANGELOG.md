@@ -1,11 +1,15 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.41.4** (8 décembre 2026)
+Version actuelle : **3.41.5** (8 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.41.5 — 8 décembre 2026
+- Historique : ajout du **dernier match de la 1re partie 2026-27** (8 décembre, Get Dolly, **2–10**, piste B, score relevé sur le tableau de la patinoire). La 1re partie compte désormais 9 matchs : 1 victoire, 8 défaites, 27 pierres marquées.
+- Un match sans lien SoftPeelR (feuille de match pas encore publiée) s'affiche en ligne simple, sans flèche ni lien. Le lien sera ajouté quand le match sera à jour sur SoftPeelR (https://softpeelr.com/en/matches/112489).
 
 ## 3.41.4 — 8 décembre 2026 · Clôture de la 1re partie 2026-27
 - **Historique** : ajout de la **1re partie de la saison 2026-27** (8 matchs joués, octobre à décembre 2026, source SoftPeelR, « Tournoi interne du CC Morges - 1er tour (26-27) ») : 1 victoire, 7 défaites, 25 pierres marquées. Équipe : Suettania, Océane, Adélie, Pascal. Le dernier match (8 décembre contre Get Dolly) sera ajouté quand son score sera connu.

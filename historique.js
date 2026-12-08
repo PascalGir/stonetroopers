@@ -10,7 +10,8 @@ window.STONETROOPERS_HISTORIQUE = [
     {"date": "2026-11-18", "adversaire": "MADGIC", "nous": 1, "eux": 14, "heure": "20:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/112475"},
     {"date": "2026-11-26", "adversaire": "Millimètre", "nous": 1, "eux": 11, "heure": "20:15", "piste": "C", "lien": "https://softpeelr.com/en/matches/112480"},
     {"date": "2026-11-28", "adversaire": "The Rolling Stones", "nous": 9, "eux": 5, "heure": "10:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/112459"},
-    {"date": "2026-12-01", "adversaire": "In the House", "nous": 4, "eux": 9, "heure": "20:15", "piste": "B", "lien": "https://softpeelr.com/en/matches/112482"}
+    {"date": "2026-12-01", "adversaire": "In the House", "nous": 4, "eux": 9, "heure": "20:15", "piste": "B", "lien": "https://softpeelr.com/en/matches/112482"},
+    {"date": "2026-12-08", "adversaire": "Get Dolly", "nous": 2, "eux": 10, "heure": "20:15", "piste": "B", "lien": ""}
   ]},
   { saison: "2025-26", partie: "2e partie", equipe: ["Suettania", "Océane", "Adélie", "Pascal"], matchs: [
     {"date": "2026-01-06", "adversaire": "BYE", "nous": 6, "eux": 0, "piste": "C", "bye": true, "lien": "https://softpeelr.com/en/matches/106643"},

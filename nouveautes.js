@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.41.5",
+  "date": "8 décembre 2026",
+  "titre": "Améliorations",
+  "items": [
+   "Historique : dernier match de la 1re partie ajouté."
+  ]
+ },
+ {
   "v": "3.41.4",
   "date": "8 décembre 2026",
   "titre": "Fin de la 1re partie",
