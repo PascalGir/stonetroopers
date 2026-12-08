@@ -1,6 +1,16 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.41.4",
+  "date": "8 décembre 2026",
+  "titre": "Fin de la 1re partie",
+  "items": [
+   "La 1re partie de la saison 2026-27 rejoint l'<b>Historique</b>, avec son bilan.",
+   "Passage à la <b>2e partie</b> : en attendant le calendrier, une carte « Prochainement » annonce la reprise en janvier.",
+   "Face-à-face plus juste : chaque match n'est compté qu'une fois."
+  ]
+ },
+ {
   "v": "3.41.3",
   "date": "3 décembre 2026",
   "titre": "Améliorations",

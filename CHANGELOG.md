@@ -1,11 +1,19 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.41.3** (3 décembre 2026)
+Version actuelle : **3.41.4** (8 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.41.4 — 8 décembre 2026 · Clôture de la 1re partie 2026-27
+- **Historique** : ajout de la **1re partie de la saison 2026-27** (8 matchs joués, octobre à décembre 2026, source SoftPeelR, « Tournoi interne du CC Morges - 1er tour (26-27) ») : 1 victoire, 7 défaites, 25 pierres marquées. Équipe : Suettania, Océane, Adélie, Pascal. Le dernier match (8 décembre contre Get Dolly) sera ajouté quand son score sera connu.
+- **Passage à la 2e partie** : une fois la 1re partie close dans l'Historique et sans match de championnat à venir, la bannière affiche « Saison 2026-27 · 2e partie » et la phase « 2e partie » est proposée d'office pour un nouveau match.
+- **Carte « Prochainement »** (tant qu'aucun match de la 2e partie n'est saisi) : « 2e partie de saison — La 1re partie est terminée. Le calendrier de la 2e partie arrive bientôt : reprise en janvier », bouton « 🏁 Bilan de la 1re partie » ; rappel « + Match » pour l'administrateur. La section « À venir » vide est masquée.
+- **Résultats et Statistiques** : filtre par défaut sur « Toute la saison » tant que la partie en cours n'a aucun résultat.
+- **Correction** : un match présent à la fois dans l'Historique et dans le Google Sheet n'est compté qu'une fois dans le face-à-face, l'objectif et l'analyse.
+- Aucun changement du script Google.
 
 ## 3.41.3 — 3 décembre 2026
 - Bloc **🔮 Analyse** (administrateur) : la partie début / fin de partie est remplacée par la **moyenne de pierres par match** (nous – eux), contre l'adversaire et sur tous nos matchs. Chances estimées et confiance inchangées. `ends.js` est conservé mais n'est plus utilisé par la page.

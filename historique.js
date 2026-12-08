@@ -2,6 +2,16 @@
 // À la fin d'une demi-saison, ses matchs sont ajoutés ici en tête de liste,
 // avec « equipe » : les prénoms des joueurs de l'équipe (sans les renforts).
 window.STONETROOPERS_HISTORIQUE = [
+  { saison: "2026-27", partie: "1re partie", equipe: ["Suettania", "Océane", "Adélie", "Pascal"], matchs: [
+    {"date": "2026-10-06", "adversaire": "On-line", "nous": 3, "eux": 14, "heure": "18:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/112446"},
+    {"date": "2026-10-22", "adversaire": "Tiguidou", "nous": 4, "eux": 10, "heure": "20:15", "piste": "A", "lien": "https://softpeelr.com/en/matches/112455"},
+    {"date": "2026-11-05", "adversaire": "Makushy", "nous": 2, "eux": 12, "heure": "20:15", "piste": "A", "lien": "https://softpeelr.com/en/matches/112464"},
+    {"date": "2026-11-10", "adversaire": "Team CAPP", "nous": 1, "eux": 9, "heure": "20:15", "piste": "B", "lien": "https://softpeelr.com/en/matches/112467"},
+    {"date": "2026-11-18", "adversaire": "MADGIC", "nous": 1, "eux": 14, "heure": "20:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/112475"},
+    {"date": "2026-11-26", "adversaire": "Millimètre", "nous": 1, "eux": 11, "heure": "20:15", "piste": "C", "lien": "https://softpeelr.com/en/matches/112480"},
+    {"date": "2026-11-28", "adversaire": "The Rolling Stones", "nous": 9, "eux": 5, "heure": "10:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/112459"},
+    {"date": "2026-12-01", "adversaire": "In the House", "nous": 4, "eux": 9, "heure": "20:15", "piste": "B", "lien": "https://softpeelr.com/en/matches/112482"}
+  ]},
   { saison: "2025-26", partie: "2e partie", equipe: ["Suettania", "Océane", "Adélie", "Pascal"], matchs: [
     {"date": "2026-01-06", "adversaire": "BYE", "nous": 6, "eux": 0, "piste": "C", "bye": true, "lien": "https://softpeelr.com/en/matches/106643"},
     {"date": "2026-01-08", "adversaire": "Sitting Curlers", "nous": 5, "eux": 2, "heure": "18:00", "piste": "A", "lien": "https://softpeelr.com/en/matches/106631"},
