@@ -14,10 +14,11 @@ window.STONETROOPERS_CONFIG = {
   RAPPELS_MIN: [1440, 120],
   LIEU: "Patinoire des Eaux-Minérales, Avenue Henry-Warnery 8, 1110 Morges",
   // Composition proposée par défaut sur un match terminé (ordre 1 → 4) et skip habituel
-  COMPO_HABITUELLE: ["Suettania", "Pascal", "Océane", "Adélie"],
-  SKIP_HABITUEL: "Suettania",
+  // Depuis la 2e partie 2026-27 : Jean-Pierre skip, en 4e position ; un joueur absent est remplacé par un autre présent
+  COMPO_HABITUELLE: ["Suettania", "Pascal", "Océane", "Jean-Pierre"],
+  SKIP_HABITUEL: "Jean-Pierre",
   // Formation de remplacement quand un joueur est absent ("" = place libre pour un autre joueur présent)
   COMPO_SI_ABSENT: {
-    "Suettania": { ordre: ["Pascal", "", "Océane", "Adélie"], skip: "Océane" }
+    "Jean-Pierre": { ordre: ["Suettania", "Pascal", "Océane", "Adélie"], skip: "Suettania" }
   }
 };

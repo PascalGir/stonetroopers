@@ -1,11 +1,15 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.41.6** (9 décembre 2026)
+Version actuelle : **3.41.7** (9 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.41.7 — 9 décembre 2026
+- Historique 2026-27 · 1re partie : **Jean-Pierre** ajouté à l'équipe (Suettania, Océane, Adélie, Pascal, Jean-Pierre) et nouvelle ligne **« 🤝 Renforts »** sous l'équipe, avec le nombre de matchs : Daniel (2 matchs) · Michel (1 match). Champ facultatif `renforts` dans `historique.js` (liste de `{nom, matchs}` ou de prénoms).
+- Composition proposée par défaut (`config.js`) pour la suite : **Jean-Pierre skip**, en 4e position, devant Suettania, Pascal et Océane (un absent est remplacé par un autre joueur présent) ; si Jean-Pierre est absent, ancienne formation Suettania, Pascal, Océane, Adélie avec Suettania skip.
 
 ## 3.41.6 — 9 décembre 2026
 - Bilan, comparaison avec la demi-saison précédente : la pastille de la ligne **Victoires** indique le nombre de victoires avant → maintenant (ex. « ▼ 4 → 1 victoire ») au lieu de l'écart en points de pourcentage (« −33 pts »). Le pourcentage reste affiché à gauche ; la couleur et la flèche suivent toujours le taux de victoires.

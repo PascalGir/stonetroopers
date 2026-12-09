@@ -571,7 +571,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.41.6 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
+  <footer id="foot">StoneTroopers · version 3.41.7 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -650,9 +650,9 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
-<script src="config.js?v=6"></script>
-<script src="nouveautes.js?v=52"></script>
-<script src="historique.js?v=5"></script>
+<script src="config.js?v=7"></script>
+<script src="nouveautes.js?v=53"></script>
+<script src="historique.js?v=6"></script>
 <script src="ends.js?v=1"></script>
 
 <script>
@@ -1117,7 +1117,7 @@ function renderHisto(){
   let html = `<div class="phase-chips h-chips" role="group" aria-label="Demi-saison"><button type="button" data-act="hfiltre" data-v="tout" aria-pressed="${histoFiltre==="tout"}">Tout</button>${HISTO.map(h=>`<button type="button" data-act="hfiltre" data-v="${esc(hCle(h))}" aria-pressed="${histoFiltre===hCle(h)}">${esc(h.saison)} · ${esc(h.partie.replace(" partie",""))}</button>`).join("")}</div>`;
   html += tuilesHTML(tous.length, b.v, b.n, b.d);
   html += `<p class="h-note">${b.bye?`dont ${b.bye} bye${b.bye>1?"s":""} (victoire attribuée 6–0) · `:""}Pierres marquées : <b>${b.pour}</b> pour, <b>${b.contre}</b> contre${best?`<br>Plus large victoire : <b>${best.nous}–${best.eux}</b> vs ${esc(best.adversaire)} (${fmtHisto.format(parseDate(best.date))})`:""}</p>`;
-  html += blocs.map(h=>{ const bb=hBilan(h.matchs); return `<div class="h-block"><div class="h-head"><h3>${esc(h.saison)} · ${esc(h.partie)}</h3><button type="button" class="btn small bilan-btn" data-act="bilan" data-k="${esc(hCle(h))}">🏁 Bilan</button><span class="h-rec">${hRecHTML(bb)}</span></div>${Array.isArray(h.equipe)&&h.equipe.length?`<p class="h-team">👥 Équipe : <b>${h.equipe.map(esc).join(" · ")}</b></p>`:""}<div class="forme">${h.matchs.map(m=>{const [c,l]=hRes(m);return `<span class="f ${c}" title="${esc(m.bye?"Bye":m.adversaire)}">${l}</span>`;}).join("")}</div><div class="h-grid"><div class="results"><h4 class="h-list-t">🥌 Matchs</h4>${[...h.matchs].reverse().map(hRow).join("")}</div>${bilanPanneau(h)}</div></div>`; }).join("");
+  html += blocs.map(h=>{ const bb=hBilan(h.matchs); return `<div class="h-block"><div class="h-head"><h3>${esc(h.saison)} · ${esc(h.partie)}</h3><button type="button" class="btn small bilan-btn" data-act="bilan" data-k="${esc(hCle(h))}">🏁 Bilan</button><span class="h-rec">${hRecHTML(bb)}</span></div>${Array.isArray(h.equipe)&&h.equipe.length?`<p class="h-team">👥 Équipe : <b>${h.equipe.map(esc).join(" · ")}</b></p>`:""}${Array.isArray(h.renforts)&&h.renforts.length?`<p class="h-team">🤝 Renforts : <b>${h.renforts.map(r=>typeof r==="string"?esc(r):`${esc(r.nom)}</b> (${r.matchs} match${r.matchs>1?"s":""})<b>`).join(" · ")}</b></p>`:""}<div class="forme">${h.matchs.map(m=>{const [c,l]=hRes(m);return `<span class="f ${c}" title="${esc(m.bye?"Bye":m.adversaire)}">${l}</span>`;}).join("")}</div><div class="h-grid"><div class="results"><h4 class="h-list-t">🥌 Matchs</h4>${[...h.matchs].reverse().map(hRow).join("")}</div>${bilanPanneau(h)}</div></div>`; }).join("");
   // Face-à-face : adversaires rencontrés au moins 2 fois
   const adv = {}; vrais.forEach(m=>{ (adv[m.adversaire] ||= []).push(m); });
   const ff = Object.entries(adv).filter(([,ms])=>ms.length>1).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],"fr"));

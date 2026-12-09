@@ -1,6 +1,15 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.41.7",
+  "date": "9 décembre 2026",
+  "titre": "Améliorations",
+  "items": [
+   "Historique : équipe de la 1re partie 2026-27 complétée et nouvelle ligne « Renforts » avec le nombre de matchs.",
+   "Composition proposée par défaut mise à jour pour la 2e partie."
+  ]
+ },
+ {
   "v": "3.41.6",
   "date": "9 décembre 2026",
   "titre": "Améliorations",

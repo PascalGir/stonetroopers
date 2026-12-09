@@ -2,7 +2,7 @@
 // À la fin d'une demi-saison, ses matchs sont ajoutés ici en tête de liste,
 // avec « equipe » : les prénoms des joueurs de l'équipe (sans les renforts).
 window.STONETROOPERS_HISTORIQUE = [
-  { saison: "2026-27", partie: "1re partie", equipe: ["Suettania", "Océane", "Adélie", "Pascal"], matchs: [
+  { saison: "2026-27", partie: "1re partie", equipe: ["Suettania", "Océane", "Adélie", "Pascal", "Jean-Pierre"], renforts: [{nom: "Daniel", matchs: 2}, {nom: "Michel", matchs: 1}], matchs: [
     {"date": "2026-10-06", "adversaire": "On-line", "nous": 3, "eux": 14, "heure": "18:00", "piste": "C", "lien": "https://softpeelr.com/en/matches/112446"},
     {"date": "2026-10-22", "adversaire": "Tiguidou", "nous": 4, "eux": 10, "heure": "20:15", "piste": "A", "lien": "https://softpeelr.com/en/matches/112455"},
     {"date": "2026-11-05", "adversaire": "Makushy", "nous": 2, "eux": 12, "heure": "20:15", "piste": "A", "lien": "https://softpeelr.com/en/matches/112464"},
