@@ -1,6 +1,14 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.41.6",
+  "date": "9 décembre 2026",
+  "titre": "Améliorations",
+  "items": [
+   "Bilan : la comparaison des victoires indique le nombre de victoires (ex. « 4 → 1 victoire »)."
+  ]
+ },
+ {
   "v": "3.41.5",
   "date": "8 décembre 2026",
   "titre": "Améliorations",

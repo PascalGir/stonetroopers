@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.41.5** (8 décembre 2026)
+Version actuelle : **3.41.6** (9 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.41.6 — 9 décembre 2026
+- Bilan, comparaison avec la demi-saison précédente : la pastille de la ligne **Victoires** indique le nombre de victoires avant → maintenant (ex. « ▼ 4 → 1 victoire ») au lieu de l'écart en points de pourcentage (« −33 pts »). Le pourcentage reste affiché à gauche ; la couleur et la flèche suivent toujours le taux de victoires.
 
 ## 3.41.5 — 8 décembre 2026
 - Historique : ajout du **dernier match de la 1re partie 2026-27** (8 décembre, Get Dolly, **2–10**, piste B, score relevé sur le tableau de la patinoire). La 1re partie compte désormais 9 matchs : 1 victoire, 8 défaites, 27 pierres marquées.
