@@ -120,7 +120,28 @@ footer a{color:inherit}
 #bilanDlg .cmp-row:first-of-type, .h-bilan .cmp-row:first-of-type{border-top:0}
 #bilanDlg .tend, .h-bilan .tend{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700;min-width:58px;text-align:center}
 #bilanDlg .tend.up, .h-bilan .tend.up{background:var(--ok-bg);color:var(--ok)} #bilanDlg .tend.down, .h-bilan .tend.down{background:var(--bad-bg);color:var(--bad)} #bilanDlg .tend.eq, .h-bilan .tend.eq{background:var(--surface-2);color:var(--muted)}
-#bilanDlg .actions{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+#bilanDlg .actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}
+button.h-row{width:100%;font:inherit;text-align:left;background:none;border:0;border-top:1px solid var(--line);cursor:pointer}
+button.h-row:first-child{border-top:0}
+.hm-info{margin:-4px 0 12px;font-size:13.5px;color:var(--muted);line-height:1.5}
+.hm-info::first-letter{text-transform:uppercase}
+.hm-ph{font-size:12.5px}
+.hm-score{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:14px 8px;border-radius:12px;background:var(--surface-2);text-align:center;font-size:13px;font-weight:600}
+.hm-score b{font-size:30px;font-variant-numeric:tabular-nums}
+.hm-score span{color:var(--ink)}
+.hm-res{text-align:center;margin:10px 0 0}
+.hm-res .rb, #bilanDlg .cmp-row .rb{margin-left:8px}
+#bilanDlg .cmp-row.ici{font-weight:600}
+#bilanDlg .cmp-row small{color:var(--muted);font-weight:400}
+.hm-compo{list-style:none;margin:6px 0 0;padding:0;font-size:14px}
+.hm-compo li{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}
+.hm-compo li:first-child{border-top:0}
+.hm-compo .n{width:22px;height:22px;border-radius:50%;background:var(--surface-2);color:var(--muted);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.hm-compo .skip{font-size:12px;color:var(--accent)}
+.hm-compo small{color:var(--muted)}
+#bilanDlg .cmp p + p{margin-top:4px}
+.hm-nolink{font-size:12.5px;color:var(--muted);text-align:right;max-width:58%;padding-right:4px}
+#bilanDlg .actions a.btn{text-decoration:none}
 .linkbtn{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 #news{width:min(560px,calc(100% - 24px))}
 .news-body{padding:18px;display:grid;gap:10px;max-height:min(70vh,640px);overflow:auto}
@@ -462,8 +483,8 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 .h-row .ro{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h-row .ro small{font-weight:500;color:var(--muted)}
 .h-row .rs{font-weight:700;font-variant-numeric:tabular-nums}
-.h-row .rb{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;min-width:30px;text-align:center}
-.h-row .ext{font-size:12px;color:var(--muted)}
+.h-row .rb, #bilanDlg .rb{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;min-width:30px;text-align:center}
+.h-row .ext{font-size:17px;line-height:1;color:var(--muted)}
 .h-row.bye{opacity:.75}
 .h-ff td,.h-ff th{padding:7px 10px;border-top:1px solid var(--line);font-size:13.5px}
 .h-ff th{font-size:12px;color:var(--muted);text-align:left;border-top:0}
@@ -571,7 +592,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
     <div id="histo"></div>
   </section>
 
-  <footer id="foot">StoneTroopers · version 3.41.8 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
+  <footer id="foot">StoneTroopers · version 3.41.9 · <button type="button" class="linkbtn" id="newsBtn">nouveautés</button><br><span class="theme-sw" role="group" aria-label="Thème"><button type="button" data-act="theme" data-v="auto">Auto</button><button type="button" data-act="theme" data-v="light">☀️ Clair</button><button type="button" data-act="theme" data-v="dark">🌙 Sombre</button></span></footer>
 </div>
 
 <dialog id="news" aria-labelledby="newsTitle">
@@ -651,7 +672,7 @@ body:not([data-vue="histo"]) #secHisto.vue{display:none}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="err-bar" id="errBar" role="alert" hidden><p id="errMsg"></p><button type="button" class="btn small primary" data-act="retry">Réessayer</button><button type="button" class="x" data-act="errClose" aria-label="Fermer">✕</button></div>
 <script src="config.js?v=7"></script>
-<script src="nouveautes.js?v=54"></script>
+<script src="nouveautes.js?v=55"></script>
 <script src="historique.js?v=7"></script>
 <script src="ends.js?v=1"></script>
 
@@ -1097,17 +1118,44 @@ function hRecHTML(b){ return `<span class="w">${b.v} V</span> · ${b.n} N · <sp
 function hCle(h){ return h.saison+"|"+h.partie; }
 function hRow(m){
   const [c,l]=hRes(m), d=parseDate(m.date);
-  // Sans lien SoftPeelR (feuille de match pas encore publiée) : ligne simple, sans flèche
-  if (!m.lien) return `<div class="h-row nolink${m.bye?" bye":""}">
+  // v3.41.9 : la ligne ouvre la fiche du match (popup) ; la feuille SoftPeelR s'ouvre depuis la fiche
+  return `<button type="button" class="h-row${m.bye?" bye":""}" data-act="hmatch" data-k="${esc(m.date+"|"+(m.adversaire||""))}" title="Voir le détail du match">
     <span class="rd">${fmtHisto.format(d)}</span>
     <span class="ro">${m.bye?"Bye <small>· victoire attribuée</small>":"vs "+esc(m.adversaire)}</span>
     <span class="rs ${c}">${m.nous} – ${m.eux}</span>
-    <span class="rb ${c}">${l}</span><span class="ext" aria-hidden="true"></span></div>`;
-  return `<a class="h-row${m.bye?" bye":""}" href="${esc(m.lien)}" target="_blank" rel="noopener" title="Voir la feuille de match sur SoftPeelR">
-    <span class="rd">${fmtHisto.format(d)}</span>
-    <span class="ro">${m.bye?"Bye <small>· victoire attribuée</small>":"vs "+esc(m.adversaire)}</span>
-    <span class="rs ${c}">${m.nous} – ${m.eux}</span>
-    <span class="rb ${c}">${l}</span><span class="ext" aria-hidden="true">↗</span></a>`;
+    <span class="rb ${c}">${l}</span><span class="ext" aria-hidden="true">›</span></button>`;
+}
+// Fiche d'un match de l'historique (popup)
+const fmtJourH = new Intl.DateTimeFormat("fr-CH",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+function ouvrirMatchH(k){
+  let h=null, m=null;
+  for (const b of HISTO){ const x=b.matchs.find(y=>(y.date+"|"+(y.adversaire||""))===k); if (x){ h=b; m=x; break; } }
+  if (!m) return;
+  const [c] = hRes(m), res = c==="win"?"Victoire":c==="loss"?"Défaite":"Match nul";
+  const infos = [fmtJourH.format(parseDate(m.date)), m.heure, m.piste?"Piste "+esc(m.piste):""].filter(Boolean).join(" · ");
+  const ff = m.bye ? [] : faceAFace(m);
+  const ffHTML = m.bye ? "" : `<div class="cmp"><h4>📊 Face-à-face contre ${esc(m.adversaire)}</h4>${ff.length<2?`<p>Seule rencontre avec cette équipe.</p>`:
+    (()=>{ const b=bilanFF(ff); return `<p>${ff.length} matchs · ${b.v} V${b.n?` · ${b.n} N`:""} · ${b.d} D</p>`+ff.map(x=>{ const [cx,lx]=hRes(x), ici=x.date===m.date;
+      return `<div class="cmp-row${ici?" ici":""}"><span>${fmtHisto.format(parseDate(x.date))}${ici?" <small>(ce match)</small>":""}</span><span><b>${x.nous} – ${x.eux}</b><span class="rb ${cx}">${lx}</span></span></div>`; }).join(""); })()}</div>`;
+  // Composition et renfort (sans skip adverse) : d'abord historique.js (archivé), sinon le Google Sheet de la saison en cours
+  const sm = m.bye ? null : state.matches.find(x=>x.date===m.date && normAdv(x.adversaire)===normAdv(m.adversaire));
+  const L = ((m.compo && m.compo.lanceurs) || (sm && sm.lanceurs) || []).slice(0,4);
+  const skipC = (m.compo && m.compo.skip) || (sm && sm.skip) || "";
+  const renf = m.compo && m.compo.renfort!=null ? String(m.compo.renfort).split(",").map(x=>x.trim()).filter(Boolean) : (sm ? renforts(sm) : []);
+  const compoHTML = L.some(Boolean) || renf.length ? `<div class="cmp"><h4>👥 Composition</h4>
+      ${L.some(Boolean) ? `<ol class="hm-compo">${L.map((p,i)=>p?`<li><span class="n">${i+1}</span>${esc(p)}${p===skipC?` <b class="skip">© skip</b>`:""}${renf.includes(p)?` <small>· renfort</small>`:""}</li>`:"").join("")}</ol>` : `<p>Composition non saisie.</p>`}
+      ${renf.length && !L.some(p=>renf.includes(p)) ? `<p>🤝 Renfort : ${renf.map(esc).join(", ")}</p>` : ""}</div>` : "";
+  const lien = m.lien ? `<a class="btn" href="${esc(m.lien)}" target="_blank" rel="noopener">Feuille de match SoftPeelR ↗</a>`
+                      : `<span class="hm-nolink">Feuille de match pas encore publiée sur SoftPeelR</span>`;
+  $("#bilanBody").innerHTML = `<div class="bl-card"><button type="button" class="bl-x" id="bilanX" aria-label="Fermer" title="Fermer">✕</button>
+      <h3 id="bilanTitle">🥌 ${m.bye?"Bye":"vs "+esc(m.adversaire)}</h3>
+      <p class="hm-info">${infos}<br><span class="hm-ph">${esc(h.saison)} · ${esc(h.partie)}</span></p>
+      <div class="hm-score ${c}"><span>StoneTroopers</span><b>${m.nous} – ${m.eux}</b><span>${m.bye?"victoire attribuée":esc(m.adversaire)}</span></div>
+      <p class="hm-res"><span class="rb ${c}">${m.bye?"Bye · Victoire":res}</span></p>
+      ${compoHTML}${ffHTML}</div>
+    <div class="actions"><button type="button" class="btn" id="bilanClose">Fermer</button>${lien}</div>`;
+  $("#bilanClose").onclick = $("#bilanX").onclick = ()=>{ const d=$("#bilanDlg"); d.close ? d.close() : d.removeAttribute("open"); };
+  const d=$("#bilanDlg"); d.showModal ? d.showModal() : d.setAttribute("open","");
 }
 function renderHisto(){
   const blocs = histoFiltre==="tout" ? HISTO : HISTO.filter(h=>hCle(h)===histoFiltre);
@@ -1604,6 +1652,7 @@ document.addEventListener("click", e=>{
     if (a==="vue"){ setVue(act.dataset.v); return; }
     if (a==="theme"){ appliquerTheme(act.dataset.v); return; }
     if (a==="bilan"){ ouvrirBilan(act.dataset.k); return; }
+    if (a==="hmatch"){ ouvrirMatchH(act.dataset.k); return; }
     if (a==="multi"){ ouvrirMulti(); return; }
     if (a==="undo"){ const f=undoFn; undoFn=null; $("#undoBar").hidden=true; clearTimeout(undoT); if (f) f(); return; }
     if (a==="voirMatch"){ const el=document.querySelector(`article [data-id="${CSS.escape(act.dataset.id)}"]`); if (el) el.closest("article").scrollIntoView({behavior:"smooth",block:"center"}); return; }

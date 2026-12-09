@@ -1,6 +1,15 @@
 // Liste des nouveautés affichée sur la page (version publique : sans détails de sécurité ni noms de personnes)
 window.NOUVEAUTES = [
  {
+  "v": "3.41.9",
+  "date": "9 décembre 2026",
+  "titre": "Fiche du match dans l'historique",
+  "items": [
+   "Historique : toucher un match ouvre sa fiche (date, heure, piste, score, composition et face-à-face contre l'adversaire).",
+   "La feuille de match SoftPeelR s'ouvre depuis la fiche."
+  ]
+ },
+ {
   "v": "3.41.8",
   "date": "9 décembre 2026",
   "titre": "Améliorations",

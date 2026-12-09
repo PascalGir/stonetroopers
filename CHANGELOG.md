@@ -1,11 +1,17 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.41.8** (9 décembre 2026)
+Version actuelle : **3.41.9** (9 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.41.9 — 9 décembre 2026 · Fiche du match dans l'historique
+- Historique : toucher une ligne de match ouvre une **popup « fiche du match »** au lieu d'ouvrir SoftPeelR dans un nouvel onglet : adversaire, date en toutes lettres, heure, piste, demi-saison, score en grand avec Victoire / Défaite / Nul, **👥 Composition** (ordre 1 à 4, « © skip », mention « renfort ») si elle existe, et **📊 face-à-face** contre cet adversaire (tous les matchs, celui-ci repéré). Le skip adverse n'est pas affiché.
+- Bouton **« Feuille de match SoftPeelR ↗ »** dans la fiche (nouvel onglet), ou mention « Feuille de match pas encore publiée sur SoftPeelR ». Dans la liste, la flèche ↗ devient ›.
+- La composition vient d'abord du champ facultatif `compo` du match dans `historique.js` (`{lanceurs:[…4], skip, renfort}`), sinon du Google Sheet de la saison en cours (même date et même adversaire). À archiver dans `historique.js` avant le 1er août 2027, date à laquelle le script Google n'enverra plus les matchs de 2026-27.
+- Aucun changement du script Google.
 
 ## 3.41.8 — 9 décembre 2026
 - Historique 2026-27 · 1re partie : équipe affichée dans l'ordre **Suettania · Pascal · Océane · Adélie · Jean-Pierre**.
