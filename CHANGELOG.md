@@ -1,11 +1,14 @@
 # Historique des versions — StoneTroopers - Planning
 
 Site : https://pascalgir.github.io/stonetroopers/
-Version actuelle : **3.41.9** (9 décembre 2026)
+Version actuelle : **3.41.10** (10 décembre 2026)
 
 Numérotation : le premier chiffre change lors d'une refonte importante, le second pour chaque série d'améliorations.
 
 ---
+
+## 3.41.10 — 10 décembre 2026
+- Historique : lien SoftPeelR ajouté au match du 8 décembre 2026 contre Get Dolly (2–10), https://softpeelr.com/en/matches/112489.
 
 ## 3.41.9 — 9 décembre 2026 · Fiche du match dans l'historique
 - Historique : toucher une ligne de match ouvre une **popup « fiche du match »** au lieu d'ouvrir SoftPeelR dans un nouvel onglet : adversaire, date en toutes lettres, heure, piste, demi-saison, score en grand avec Victoire / Défaite / Nul, **👥 Composition** (ordre 1 à 4, « © skip », mention « renfort ») si elle existe, et **📊 face-à-face** contre cet adversaire (tous les matchs, celui-ci repéré). Le skip adverse n'est pas affiché.
